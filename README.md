@@ -77,3 +77,15 @@ git diff --cached --stat
 Review the two drafts under artifacts/G001-C and artifacts/G001-D before publishing. Omit --stage for local files only. Each command generates a complete study and collects its outputs. Existing conflicting files stop publication. Neither command commits or pushes. For an isolated repeat use e.g. `python followup.py G001-D --output runs/replicate-D` with an unused path.
 
 D needs the 24 connected step-1024.npz files included on main. The compact G001 collector excludes checkpoints. If using that layout, pass `--source` to followup.py with a complete G001 archive including the original checkpoints. Both studies run on CPU and restart from scratch if interrupted.
+
+## G001-E · Who is speaking?
+
+Start from main with the published G001 policy tables and the existing NumPy environment. See [the design and predictions](Speakers.md). No previous follow-up runs or checkpoints are required.
+
+```sh
+python -m unittest -v
+bash collect.sh G001-E --stage
+git diff --cached --stat
+```
+
+This trains 144 small CPU models. Progress prints once per task and seed. Review the draft and chart under artifacts/G001-E. Omit --stage for local files only. For a separate replicate use `OPENBLAS_NUM_THREADS=1 python context_study.py --output runs/context-repeat` with a fresh path. An interrupted study restarts from the beginning.
