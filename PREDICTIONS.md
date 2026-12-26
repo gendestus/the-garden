@@ -16,3 +16,12 @@ My prediction: Experienced receivers will initially struggle more than fresh rec
 
 G001-E
 The identity-aware receiver should approach perfect accuracy. The memory-based receiver should initially stumble when speakers change, then recover as it accumulates contradictory evidence.
+
+G001-F
+Under noisy feedback, the most successful receivers will exhibit behavioral inertia. They will tolerate occasional failures before abandoning their current interpretation.
+
+Too little inertia and they'll become erratic. Too much and they'll become stubborn.
+
+There is an interesting possibility that the optimal degree of that inertia will depend on how frequently their social environment changes.
+
+And that brings us considerably closer to the original ambition of The Garden. We're starting to investigate how environmental pressures might produce recognizable cognitive behaviors without explicitly programming those behaviors into the inhabitants.
