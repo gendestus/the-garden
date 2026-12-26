@@ -1,6 +1,10 @@
 # The Garden
 
-Would artificial inhabitants build a town? Our first experiment asks whether two learners can agree on what an unlabeled button means. Read [Field Note 00](dispatches/00-The-Garden.md) and the [G001 protocol](Protocol.md). No official observations ship with this implementation.
+Would artificial inhabitants build a town? Our first experiment asks whether two learners can agree on what an unlabeled button means. Read [Field Note 00](dispatches/00-The-Garden.md) and the [G001 protocol](Protocol.md).
+
+**[Read the Phase One retrospective · When a familiar word means the wrong thing](dispatches/G001-Retrospective.md)**
+
+Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
 ## Start on Debian
 
