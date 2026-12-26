@@ -39,3 +39,26 @@ The confirmation uses all 24 pairs, seeds 1001–1024. Check exit status, contro
 - Checkpoints include both networks, Adam moments, baseline, seed and completed step. Independent PCG64 streams use [seed, split, step, stream ID]. Splits 0–3 mean initialization, training, evaluation and checks. Evaluation regenerates identical emissions before permuting them. A source index of −1 denotes independent noise. Replay determinism is tested within one environment.
 - Metrics show cumulative trials, pre-update baseline and seconds per update. Linux peak RSS is the process high-water mark through that arm. Measure total wall time externally. Save CPU, BLAS and thread settings with the journal for comparisons.
 - For the next phase see [Island.md](Island.md). No island simulation is included yet.
+
+## G001-B · A stranger takes the other seat
+
+With the same virtual environment active, run the following from the repo root.
+
+```sh
+bash collect.sh G001-B --stage
+git diff --cached --stat
+```
+
+This single command validates the published G001 inputs, runs transfer and stages only the four generated files under artifacts/G001-B. Omit --stage to leave Git untouched. Review the field note, heatmap, summary and CSV before committing and pushing. The script leaves other staged work alone. Identical reruns are safe. A conflicting release stops collection. For a separate local copy use `python transfer.py --output runs/my-comparison` with a fresh path.
+
+### How to read the results
+
+Rows are senders and columns are receivers. We keep all 24 original partnerships, test the protocol's 24 next-seed swaps including 1024 → 1001, and add the other 528 unfamiliar combinations for exploration. No policy updates occur. Each CSV row reports both the expected fraction correct and sampled hits.
+
+- With uniform targets, expected accuracy equals trace(sender × receiver) / 4. The tables are normalized in float64 after checking row sums. Every original pair must agree with its recorded mechanism score within 0.000001 and its sampled accuracy within 0.04. Manifests and aggregate controls are checked first.
+- For a given sender, all receivers share 8,192 fresh targets, emissions and receiver uniforms. Use the G001 PCG64 stream IDs with split 4 and step 0. The neighboring swaps are included in the unfamiliar average. Cells reuse learners and trials. Avoid treating them as independent replicates.
+- The summary fingerprints confirm.csv followed in seed order by connected and cut manifests, connected tables and mechanism files, normalizing CRLF to LF. The checks verify internal consistency. They cannot independently establish training history.
+
+### Collecting G001 after a local run
+
+`bash collect.sh G001 --stage` copies pilot.csv, confirm.csv and the confirmation manifests, metrics, policy and mechanism tables from runs/G001 and rebuilds Field Note 03. The compact export deliberately omits raw trial logs and checkpoints. Back them up locally. Previously published extras remain in place. Review manifests for private details and keep editorial revisions separate from generated drafts. No G001 recollection is needed to run G001-B on this repository.
