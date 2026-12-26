@@ -45,7 +45,7 @@ def worker(job):
 def evaluate(seed, arm, weights, count, records=None):
     tests = [('normal',arm,False)]
     if arm in ('vocal','free'):
-        tests += [('shuffle','scrambled',False), ('mute','cut',False)]
+        tests += [('shuffle','free_shuffle' if arm == 'free' else 'scrambled',False), ('mute','free_cut' if arm == 'free' else 'cut',False)]
     if arm == 'silent':
         tests.append(('hide_neighbors',arm,True))
     results = []
