@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Run from any directory with bash path/to/collect.sh G001-B [--stage].
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+study=${1:-G001-B}
+if [[ $# -gt 2 || ( $study != G001 && $study != G001-B ) || ( -n ${2:-} && $2 != --stage ) ]]; then
+    echo 'Usage: bash collect.sh [G001|G001-B] [--stage]' >&2
+    exit 2
+fi
+mkdir -p artifacts
+dest=artifacts/$study
+if [[ -L artifacts || -L $dest ]]; then
+    echo 'Refusing a symlinked artifact destination.' >&2
+    exit 1
+fi
+tmp=$(mktemp -d artifacts/.collect.XXXXXXXX)
+trap 'rm -rf -- "$tmp"' EXIT
+bundle=$tmp/bundle
+if [[ $study == G001-B ]]; then
+    python transfer.py --output "$bundle"
+else
+    # Publish a compact subset. Never glob the run directory or include checkpoints.
+    mkdir "$bundle"
+    cp runs/G001/{confirm,pilot}.csv "$bundle/"
+    python report.py "$bundle/confirm.csv" > "$bundle/field-note-03.md"
+    for seed in {1001..1024}; do
+        for arm in connected cut; do
+            src=runs/G001/$seed/$arm
+            dst=$bundle/populations/$seed/$arm
+            mkdir -p "$dst"
+            cp "$src"/{manifest.json,metrics.csv,tables.json} "$dst/"
+            if [[ $arm == connected ]]; then
+                cp "$src/mechanism.json" "$dst/"
+            fi
+        done
+    done
+    python - "$bundle" <<'PY'
+import sys
+from pathlib import Path
+from transfer import load_study
+load_study(Path(sys.argv[1]))
+PY
+fi
+
+# Compare the whole allowlist first. Never replace a different publication.
+files=()
+while IFS= read -r -d '' src; do
+    path=$dest/${src#"$bundle/"}
+    if [[ -L $path ]] || { [[ -e $path ]] && ! cmp -s "$src" "$path"; }; then
+        echo "Conflict at $path. Review the existing release before republishing." >&2
+        exit 1
+    fi
+    files+=("$path")
+done < <(find "$bundle" -type f -print0)
+if [[ ! -e $dest ]]; then
+    mv "$bundle" "$dest"
+else
+    for path in "${files[@]}"; do
+        if [[ ! -e $path ]]; then
+            mkdir -p "$(dirname "$path")"
+            cp "$bundle/${path#"$dest/"}" "$path"
+        fi
+    done
+fi
+if [[ ${2:-} == --stage ]]; then
+    git add -- "${files[@]}"
+    git diff --cached --stat -- "$dest"
+fi
+echo "Collected ${#files[@]} files in $dest. Review before committing."
