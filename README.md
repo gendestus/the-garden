@@ -101,3 +101,15 @@ git diff --cached --stat
 ```
 
 The CPU run trains 54 small models. It prints one line per roster. Synthetic dictionaries are generated locally, so no previous checkpoints are needed. Review the six files in artifacts/G001-F before publishing. Omit --stage to leave the index alone. Use `OPENBLAS_NUM_THREADS=1 python noise_study.py --output runs/noise-repeat` with an unused path for a separate replicate. Interrupted studies restart from scratch.
+
+## G001-G · The stranger
+
+Read [the study design](Contact.md) and [the prediction](PREDICTIONS.md). In the existing NumPy environment, from the repository root run
+
+```sh
+python -m unittest -v
+bash collect.sh G001-G --stage
+git diff --cached --stat
+```
+
+This CPU study trains 16 listeners. Each progress line marks the start of a seed pair. No earlier run archives are needed. Review Field Note 09, contact.svg and the five data files under artifacts/G001-G before publishing. Omit --stage to keep the index untouched. No automatic commit or push. For a separate copy use `OPENBLAS_NUM_THREADS=1 python contact_study.py --output runs/contact-repeat` with a fresh path. Interrupted studies restart from the beginning.
