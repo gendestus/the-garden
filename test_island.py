@@ -87,3 +87,22 @@ class IslandTests(unittest.TestCase):
         self.assertTrue(((a.pos>=0)&(a.pos<SIDE)).all())
         self.assertEqual(a.symbols.sum(), a.stats['emitted'].sum())
         self.assertEqual(a.stats['decisions'].sum(), a.lifetime.sum()+(a.energy==0).sum())
+
+    def test_free_shuffle_does_not_bill(self):
+        for _ in range(12):
+            self.step(marks=[1,0,8],channel='free_shuffle')
+        self.assertGreater(self.w.stats['altered'][0],0)
+        self.assertEqual(self.w.stats['cost'][0],0)
+        np.testing.assert_array_equal(self.w.energy[0,:3], [52,52,52])
+
+    def test_frozen_comparison_prices(self):
+        from island_study import evaluate
+        x = initialize(41)['x']
+        for arm in ('vocal','free'):
+            rows = evaluate(41, arm, x, 2)
+            self.assertEqual({r['test'] for r in rows}, {'normal','shuffle','mute'})
+            for row in rows:
+                self.assertGreater(row['emitted'],0)
+                self.assertEqual(row['cost'], 0 if arm=='free' else row['emitted'])
+                if row['test']=='mute':
+                    self.assertEqual(row['delivered'],0)
