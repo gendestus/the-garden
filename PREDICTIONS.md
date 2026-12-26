@@ -9,3 +9,7 @@
 
 
 initial run started
+
+
+G001-C & G001-D
+My prediction: Experienced receivers will initially struggle more than fresh receivers when confronted with incompatible conventions. I'm particularly interested in whether that disadvantage persists throughout training.
