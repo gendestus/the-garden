@@ -87,6 +87,12 @@ def analyze(out, roster_name):
     return summary
 
 
+def patience_contrast(summary):
+    benefits = {cell['regime']: cell['accuracy']['wait_2'] - cell['accuracy']['wait_1']
+                for cell in summary if cell['noise'] == .15}
+    return benefits['none'] - benefits['repeated']
+
+
 def article(summary, novel):
     rows = []
     for cell in summary:
@@ -117,6 +123,8 @@ These are true scores with familiar speakers. The wait column gives the best con
 {table}
 
 ![True meal accuracy by patience threshold](patience.svg)
+
+With 15% of answers flipped, I measured how much accuracy changed when a listener waited for two misses instead of one. Subtracting the change in conversations with repeated speaker changes from the change in stable ones gave {100*patience_contrast(summary):+.2f} percentage points. A positive difference favors greater patience in stable settings.
 
 ### The instant after a lie
 
@@ -192,7 +200,7 @@ def generate(out, replicates=3, steps=STEPS, count=EVAL, sizes=(2,4,8)):
     summary = analyze(out, 'familiar')
     novel = analyze(out, 'novel')
     chart(summary, out)
-    meta = dict(study='G001-F v1', rosters=rosters, python=platform.python_version(),
+    meta = dict(stable_minus_repeated_15=patience_contrast(summary), study='G001-F v1', rosters=rosters, python=platform.python_version(),
                 numpy=np.__version__, steps=steps, batch=BATCH, turns=LENGTH, episodes=count,
                 limits=LIMITS, rng='PCG64', familiar_summary=summary, novel_summary=novel,
                 code_sha256={name: hashlib.sha256(Path(__file__).with_name(name+'.py').read_bytes()).hexdigest()
