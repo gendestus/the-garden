@@ -92,6 +92,17 @@ def gradients(output_weights, forward, obs, action, advantage):
     return dict(w=dh, b=dh.sum(axis=0), v=hidden.T @ dz, c=dz.sum(axis=0)), float(entropy.mean())
 
 
+def apply_adam(state, role, grads, step):
+    for suffix, grad in grads.items():
+        if not np.isfinite(grad).all():
+            raise FloatingPointError(f'{role} at {step}')
+        key = role + suffix
+        m, v = state['m'+key], state['s'+key]
+        m[:] = .9*m + .1*grad
+        v[:] = .999*v + .001*grad**2
+        state[key] -= .003 * (m/(1-.9**step)) / (np.sqrt(v/(1-.999**step)) + 1e-8)
+
+
 def update(state, condition):
     sender, receiver, rows = trial(state, condition)
     step = int(state['step']) + 1
@@ -102,14 +113,7 @@ def update(state, condition):
                                 ('receiver', receiver, 'delivered', 'choice')]:
         grads, entropy = gradients(state[role+'v'], forward, rows[x], rows[y], advantage)
         scores.append(entropy)
-        for suffix, grad in grads.items():
-            if not np.isfinite(grad).all():
-                raise FloatingPointError(f'{role} at {step}')
-            key = role + suffix
-            m, v = state['m'+key], state['s'+key]
-            m[:] = .9*m + .1*grad
-            v[:] = .999*v + .001*grad**2
-            state[key] -= .003 * (m/(1-.9**step)) / (np.sqrt(v/(1-.999**step)) + 1e-8)
+        apply_adam(state, role, grads, step)
     score = float(rows['reward'].mean())
     state.update(step=step, baseline=.95*baseline + .05*score)
     return [step, step*BATCH, score, *scores, baseline]
