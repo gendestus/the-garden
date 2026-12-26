@@ -89,3 +89,15 @@ git diff --cached --stat
 ```
 
 This trains 144 small CPU models. Progress prints once per task and seed. Review the draft and chart under artifacts/G001-E. Omit --stage for local files only. For a separate replicate use `OPENBLAS_NUM_THREADS=1 python context_study.py --output runs/context-repeat` with a fresh path. An interrupted study restarts from the beginning.
+
+## G001-F · The unreliable narrator
+
+Read [the protocol](Noise.md) and the existing [prediction](PREDICTIONS.md). From the repository root with the NumPy environment active run
+
+```sh
+python -m unittest -v
+bash collect.sh G001-F --stage
+git diff --cached --stat
+```
+
+The CPU run trains 54 small models. It prints one line per roster. Synthetic dictionaries are generated locally, so no previous checkpoints are needed. Review the six files in artifacts/G001-F before publishing. Omit --stage to leave the index alone. Use `OPENBLAS_NUM_THREADS=1 python noise_study.py --output runs/noise-repeat` with an unused path for a separate replicate. Interrupted studies restart from scratch.
