@@ -53,12 +53,12 @@ class Islands:
         return cells
 
     def step(self, actions, marks, channel):
-        if channel not in CHANNELS:
+        if channel not in CHANNELS and channel not in ('free_shuffle','free_cut'):
             raise ValueError(channel)
         alive = self.energy > 0
         marks = np.where(alive & (channel != 'silent'), marks, 0)
         speaking = marks > 0
-        bill = speaking & (channel != 'free')
+        bill = speaking & (channel not in ('free', 'free_shuffle','free_cut'))
         # Draw every stream at every tick, even when a channel is disabled.
         priority = self.rng[0].random(alive.shape).argsort(axis=1)
         tie = self.rng[1].random((*alive.shape,N))
@@ -88,13 +88,13 @@ class Islands:
         source = np.where(possible, distance+tie, 10).argmin(axis=2)
         recipients = possible.any(axis=2) & (self.energy > 0)
         sent = marks.copy()
-        if channel == 'scrambled':
+        if channel in ('scrambled', 'free_shuffle'):
             # Shuffle among actual speakers in each island. Preserve silence and timing.
             row, slots = np.where(speaking)
             perm = np.where(speaking, order, 2).argsort(axis=1)
             ranks = speaking.cumsum(axis=1)-1
             sent[row,slots] = marks[row,perm[row,ranks[row,slots]]]
-        if channel == 'cut':
+        if channel in ('cut','free_cut'):
             recipients.fill(False)
         self.inbox = np.where(recipients, sent[self.rows,source], 0)
         altered = recipients & (self.inbox != marks[self.rows,source])
