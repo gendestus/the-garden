@@ -25,3 +25,12 @@ Too little inertia and they'll become erratic. Too much and they'll become stubb
 There is an interesting possibility that the optimal degree of that inertia will depend on how frequently their social environment changes.
 
 And that brings us considerably closer to the original ambition of The Garden. We're starting to investigate how environmental pressures might produce recognizable cognitive behaviors without explicitly programming those behaviors into the inhabitants.
+
+G001-G
+Meta-trained inhabitants will sacrifice some initial proficiency with familiar populations in exchange for substantially improved adaptability to unfamiliar ones.
+
+I also predict that episodic memory will become a liability when an individual encounters a previously familiar speaker whose convention has changed sufficiently.
+
+In other words, memory will have both an adaptive value and an adaptive cost.
+
+And once we've established that capability, I think it's time to give these inhabitants bodies, hunger, geography, and the freedom to ignore one another
