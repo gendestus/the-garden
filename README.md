@@ -62,3 +62,18 @@ Rows are senders and columns are receivers. We keep all 24 original partnerships
 ### Collecting G001 after a local run
 
 `bash collect.sh G001 --stage` copies pilot.csv, confirm.csv and the confirmation manifests, metrics, policy and mechanism tables from runs/G001 and rebuilds Field Note 03. The compact export deliberately omits raw trial logs and checkpoints. Back them up locally. Previously published extras remain in place. Review manifests for private details and keep editorial revisions separate from generated drafts. No G001 recollection is needed to run G001-B on this repository.
+
+## G001-C and G001-D · The next two field notes
+
+Use the repository's published G001 archive with the existing virtual environment active. No need to repeat G001 or B. Read [the experiment design](Followups.md) before running. From the repository root run
+
+```sh
+python -m unittest -v
+bash collect.sh G001-C --stage
+bash collect.sh G001-D --stage
+git diff --cached --stat
+```
+
+Review the two drafts under artifacts/G001-C and artifacts/G001-D before publishing. Omit --stage for local files only. Each command generates a complete study and collects its outputs. Existing conflicting files stop publication. Neither command commits or pushes. For an isolated repeat use e.g. `python followup.py G001-D --output runs/replicate-D` with an unused path.
+
+D needs the 24 connected step-1024.npz files included on main. The compact G001 collector excludes checkpoints. If using that layout, pass `--source` to followup.py with a complete G001 archive including the original checkpoints. Both studies run on CPU and restart from scratch if interrupted.
