@@ -3,8 +3,8 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 study=${1:-G001-B}
-if [[ $# -gt 2 || ( $study != G001 && $study != G001-B && $study != G001-C && $study != G001-D ) || ( -n ${2:-} && $2 != --stage ) ]]; then
-    echo 'Usage: bash collect.sh [G001|G001-B|G001-C|G001-D] [--stage]' >&2
+if [[ $# -gt 2 || ( $study != G001 && $study != G001-B && $study != G001-C && $study != G001-D && $study != G001-E ) || ( -n ${2:-} && $2 != --stage ) ]]; then
+    echo 'Usage: bash collect.sh [G001|G001-B|G001-C|G001-D|G001-E] [--stage]' >&2
     exit 2
 fi
 mkdir -p artifacts
@@ -18,6 +18,8 @@ trap 'rm -rf -- "$tmp"' EXIT
 bundle=$tmp/bundle
 if [[ $study == G001-B ]]; then
     python transfer.py --output "$bundle"
+elif [[ $study == G001-E ]]; then
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python context_study.py --output "$bundle"
 elif [[ $study == G001-C || $study == G001-D ]]; then
     python followup.py "$study" --output "$bundle"
 else
