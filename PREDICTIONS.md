@@ -66,3 +66,11 @@ I expect dispersed policies to show weaker attraction to visible competitors tha
 I expect empty destinations to hurt relative to solitude in clustered terrain. After equal practice, I expect dry-trained copies to recover more of that gap than copies trained alongside foragers. The fixed training budget may be too short for recovery.
 
 See [the protocol](Company.md). These predictions follow the G002-B observations and precede the full G002-C run. A reduced software check used separate maps.
+
+## G002-D · The Accidental Compass
+
+I predict that random walkers will improve survival over solitude on fresh dispersed maps. During the first 63 actions I expect more distinct cells visited and fewer ticks in short movement cycles.
+
+I expect removing the directional response to diminish the benefit and reversing it to reduce exploration efficiency relative to intact walkers. If accurate direction matters, matched random rotations should also weaken the advantage.
+
+These predictions follow G002-C. Software checks used separate maps. See the [protocol](Compass.md).
