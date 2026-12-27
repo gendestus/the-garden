@@ -96,3 +96,9 @@ These exploratory predictions follow the G003 pilot. See the [protocol](Apprenti
 Following the G003-B shuffle results, I expect some final joint-trained populations to use one mark for at least 95% of emissions on calibration islands. Among those populations I predict that collapsing speech to that mark retains more than half the average natural survival benefit over silence, provided that benefit is positive. I expect retiming to cost more survival than collapsing the vocabulary and to reduce early joint harvesting relative to natural speech.
 
 Cross-population comparisons are exploratory. See the [protocol](Silence.md). Reduced development checks used separate maps before full collection.
+
+## G003-D · The Rosetta Stone
+
+Following G003-C, I predict that 3405 listeners will attempt harvest more often with mark 7 than with 6 or 3 in matched states. I expect 6 and 3 to favor movement and expect survival costs from replacing these minority marks with 7. I suspect scarcity of a mark alone will be a poor guide to its utility.
+
+Translation and the 3403 comparison are exploratory. Both populations were selected after G003-C. A reduced software check used separate maps before full collection. See the [protocol](Rosetta.md).

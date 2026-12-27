@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-D · The Rosetta Stone
+
+What changes when a listener hears a different mark? See the [protocol](Rosetta.md) and [predictions](PREDICTIONS.md). Use the G003 environment and published `artifacts/G003-B/policies.json`. No training required.
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G003-D --stage
+git diff --cached --stat
+```
+
+Open `artifacts/G003-D/replay.html` locally to watch both populations and inspect individual decisions. Review the ten files including Field Note 18 before publishing. Repeat to reuse completed jobs. Omit `--stage` to leave the index untouched.
+
 ## G003-C · The Meaning of Silence
 
 Does the survival benefit of speech depend on the symbol, speaker or timing? Read the [protocol](Silence.md) and [predictions](PREDICTIONS.md). Use the G003 environment and published `artifacts/G003-B/policies.json`. No retraining is needed.
