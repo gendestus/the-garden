@@ -110,3 +110,9 @@ I predict that translating only 3405's 6 and 3403's 8 in their respective direct
 For each final population I expect more shared harvests at the sender's site within 32 decisions when the first qualifying target delivery is retained than when it is suppressed. The artificial speaker and developmental trajectories are exploratory.
 
 This link was selected after G003-D. See the [protocol](FirstWord.md). Development checks used separate maps.
+
+## G003-F · The Restless Orchard
+
+I expect natural target marks in 3405 and 3403 to reduce repeat failed attempts by decision 4 among listeners who just failed, relative to silence. Across all selected encounters I expect more island meals by decision 128, with some gains going to bystanders. I expect the same directions for a single translated foreign delivery relative to leaving it untranslated, though the effect may be small.
+
+The congestion and exploration measures test competing explanations. See the [protocol](Restless.md). Development checks used separate islands.
