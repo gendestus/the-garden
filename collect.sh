@@ -3,8 +3,8 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 study=${1:-G001-B}
-if [[ $# -gt 2 || ( $study != G001 && $study != G001-B && $study != G001-C && $study != G001-D && $study != G001-E && $study != G001-F && $study != G001-G && $study != G002 && $study != G002-B && $study != G002-C && $study != G002-D && $study != G003 && $study != G003-pilot && $study != G003-B && $study != G003-C && $study != G003-D && $study != G003-E && $study != G003-F && $study != G003-G && $study != G003-H && $study != G003-I && $study != G003-J && $study != G003-K && $study != G003-L && $study != G003-M && $study != G003-N && $study != G003-O && $study != G004 ) || ( -n ${2:-} && $2 != --stage ) ]]; then
-    echo 'Usage: bash collect.sh [G001|G001-B|G001-C|G001-D|G001-E|G001-F|G001-G|G002|G002-B|G002-C|G002-D|G003-pilot|G003|G003-B|G003-C|G003-D|G003-E|G003-F|G003-G|G003-H|G003-I|G003-J|G003-K|G003-L|G003-M|G003-N|G003-O|G004] [--stage]' >&2
+if [[ $# -gt 2 || ( $study != G001 && $study != G001-B && $study != G001-C && $study != G001-D && $study != G001-E && $study != G001-F && $study != G001-G && $study != G002 && $study != G002-B && $study != G002-C && $study != G002-D && $study != G003 && $study != G003-pilot && $study != G003-B && $study != G003-C && $study != G003-D && $study != G003-E && $study != G003-F && $study != G003-G && $study != G003-H && $study != G003-I && $study != G003-J && $study != G003-K && $study != G003-L && $study != G003-M && $study != G003-N && $study != G003-O && $study != G004 && $study != G005 ) || ( -n ${2:-} && $2 != --stage ) ]]; then
+    echo 'Usage: bash collect.sh [G001|G001-B|G001-C|G001-D|G001-E|G001-F|G001-G|G002|G002-B|G002-C|G002-D|G003-pilot|G003|G003-B|G003-C|G003-D|G003-E|G003-F|G003-G|G003-H|G003-I|G003-J|G003-K|G003-L|G003-M|G003-N|G003-O|G004|G005] [--stage]' >&2
     exit 2
 fi
 mkdir -p artifacts
@@ -64,6 +64,10 @@ elif [[ $study == G003-O ]]; then
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python partners_study.py --workers "${GARDEN_WORKERS:-4}" --output "$bundle"
 elif [[ $study == G004 ]]; then
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python season_study.py --workers "${GARDEN_WORKERS:-4}" --output "$bundle"
+elif [[ $study == G005 ]]; then
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python generations_study.py --workers "${GARDEN_WORKERS:-4}" --output "$bundle"
+elif [[ $study == G005 ]]; then
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python generations_study.py --workers "${GARDEN_WORKERS:-4}" --output "$bundle"
 elif [[ $study == G001-C || $study == G001-D ]]; then
     python followup.py "$study" --output "$bundle"
 else
