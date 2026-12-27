@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Garden · Four ticks</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1180px;background:#101c1b;color:#faf6e7;font:16px system-ui}
+header,nav,.strip,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.strip{justify-content:space-between}
+small,label,output{font:13px monospace;color:#bcd5cd}h1{font:normal clamp(30px,5vw,48px) Georgia;margin:6px 0}
+nav{padding:16px 0}select,button{font:inherit;color:inherit;background:#243937;padding:8px;border:1px solid #55746c;border-radius:6px;max-width:100%}
+button{cursor:pointer}#play{background:#c8e58e;color:#132220;min-width:76px}input{flex:1;accent-color:#eabb67;min-width:115px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+article{padding:12px;border:1px solid #31504a;border-radius:12px;background:#162725}
+canvas{width:100%;display:block;margin:8px 0;border-radius:8px}
+.s{color:#ffbb6a}.r{color:#85dcef}b{color:#d4ee98}p{color:#c4d7cd;line-height:1.5;font-size:14px}
+.detail{font:14px/1.65 monospace;min-height:76px}#tick{color:#ffe1a1;font-size:16px}
+footer{font:14px system-ui}#jump{display:flex;gap:6px;flex-wrap:wrap}#jump button{font-size:13px}
+@media(max-width:720px){body{padding:10px}main{gap:5px}article{padding:5px}.detail{font-size:12px;overflow-wrap:anywhere}select{font-size:13px}.strip{font-size:13px}}
+</style>
+<header><div><small>THE GARDEN　 /　 FIELD NOTE 21</small><h1>The Four-Tick Mystery</h1></div>
+<label>Encounter <select id="cases"></select></label></header>
+<p id="context"></p>
+<nav><button id="play">Play</button><button id="prev" aria-label="Previous tick">−</button>
+<input id="time" type="range" aria-label="Relative tick" min="-8" max="32" value="0">
+<button id="next" aria-label="Next tick">+</button><output id="tick"></output>
+<select id="speed" aria-label="Ticks per second"><option value="1">1 tick/s</option><option value="3" selected>3 ticks/s</option><option value="8">8 ticks/s</option></select></nav>
+<div id="jump"><button data-t="-8">Before</button><button data-t="0">Transmission</button><button data-t="1">Response</button><button data-t="4">Tick 4</button><button data-t="32">End</button><button id="zoom">Full island</button></div>
+<main>
+<article><div class="strip"><b id="original">Target delivered</b><small id="count0"></small></div>
+<canvas width="760" height="760" id="board0" aria-label="Target branch"></canvas><div class="detail" id="detail0"></div></article>
+<article><div class="strip"><select id="arm" aria-label="Comparison"></select><small id="count1"></small></div>
+<canvas width="760" height="760" id="board1" aria-label="Comparison branch"></canvas><div class="detail" id="detail1"></div></article>
+</main>
+<footer><span class="s">● S sender</span><span class="r">● R listener</span><span>○ neighbor</span><b>◎ meal won</b><span>Numbers show site headcount</span></footer>
+<p id="explain"></p>
+<p>Both panels show positions at decision time. Lines trace the next step. Heard and sent values are mark IDs. A dash means silence. Meal counters start at the response. Both panels share a camera. Use the arrow keys to step through the exchange.</p>
+<p>First is the first eligible island. Gain, loss and tie are selected by the difference in shared harvests through tick 4 against silence. These examples illustrate possible outcomes. Use the study tables for frequencies.</p>
+<script>
+const cases=__CASES__;
+const el=id=>document.getElementById(id),time=el('time'),arm=el('arm');
+const names={silent:'Suppress mark',restore:'Restore movement',block:'Prevent movement',north:'Force north',south:'Force south',west:'Force west',east:'Force east',raw:'Untranslated'};
+const actions=['stay','north','south','west','east','harvest'];
+let record,s,r,running=false,wide=false,last=0;
+cases.forEach((item,i)=>el('cases').add(new Option([item.population===3503?'Mixed':item.population,'Island '+item.island,item.label].join(' · '),i)));
+function pause(){running=false;el('play').textContent='Play'}
+function loadCase(){
+ pause();record=cases[+el('cases').value];s=record.event[2];r=record.event[3];
+ const [,decision,,,a,b,word,target]=record.event;
+ el('context').textContent='Decision '+decision+' · Sender '+a+' emits '+word+' · Listener '+b+' receives '+target+' in the target branch.';
+ el('original').textContent=a===b?'Natural mark':'Translated mark';
+ arm.replaceChildren();
+ Object.entries(names).forEach(([id,title])=>{if(record.paths[id])arm.add(new Option(title,id))});
+ seek(0)
+}
+function frame(key,t){return t<=0?record.prefix[t+8]:record.paths[key][t-1]}
+function draw(){
+ const tick=+time.value,keys=['target',arm.value],frames=keys.map(k=>frame(k,tick));
+ el('tick').textContent='Tick '+(tick>0?'+':'')+tick;
+ const coords=frames.flatMap(f=>[s,r].map(i=>f.pos[i]));
+ const bounds=[0,1].map(i=>coords.map(p=>p[i]));
+ const size=wide?32:Math.min(32,Math.max(11,...bounds.map(v=>Math.max(...v)-Math.min(...v)+7)));
+ const offset=bounds.map(v=>Math.max(0,Math.min(32-size,Math.floor((Math.min(...v)+Math.max(...v)-size+1)/2))));
+ const unit=760/size;
+ function center([i,j]){return [(j-offset[1]+.5)*unit,(i-offset[0]+.5)*unit]}
+ frames.forEach((f,n)=>{
+ const c=el('board'+n).getContext('2d'),key=keys[n];
+ c.fillStyle='#0e1f1e';c.fillRect(0,0,760,760);
+ for(let i=0;i<size;i++)for(let j=0;j<size;j++){c.strokeStyle='#1e3531';c.lineWidth=1;c.strokeRect(j*unit,i*unit,unit,unit)}
+ function dot(x,y,rad,color,fill=true){
+ c.beginPath();c.arc(x,y,rad,0,Math.PI*2);c.lineWidth=3;c.strokeStyle=c.fillStyle=color;fill?c.fill():c.stroke()}
+ c.textAlign='center';c.textBaseline='middle';c.font='bold '+Math.max(15,unit*.28)+'px monospace';
+ record.sites.forEach((p,i)=>{
+ const [x,y]=center(p),ripe=f.ready.includes(i);
+ dot(x,y,.42*unit,ripe?'#a9c775':'#34463e',false);
+ if(ripe)c.fillText(record.need[i],x,y-.30*unit)
+ });
+ if(tick===0){
+ const [x,y]=center(f.pos[s]),[a,b]=center(f.pos[r]);
+ c.strokeStyle='#f8d097';c.setLineDash([7,5]);c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke();c.setLineDash([])
+ }
+ f.pos.forEach((p,i)=>{
+ if(!f.energy[i])return;
+ const [x,y]=center(p),[a,b]=center(f.end[i]),color=i===s?'#ffbb6a':i===r?'#85dcef':'#adbbb8';
+ c.strokeStyle=color;c.lineWidth=4;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke();
+ if(x!==a||y!==b)dot(a,b,4,color);
+ dot(x,y,unit*(i===s||i===r ? .255 : .14),color);
+ if(f.won[i]>=0)dot(x,y,.34*unit,'#e3ff9b',false);
+ if(i===s||i===r){c.fillStyle='#102729';c.fillText(i===s?'S':'R',x,y)}
+ });
+ let shared=0,meals=0;
+ for(let i=1;i<=tick;i++){let z=frame(key,i).won;shared+=Number(z[s]>=0&&z[s]===z[r]);meals+=Number(z[s]>=0)+Number(z[r]>=0)}
+ el('count'+n).textContent=shared+' shared · '+meals+' pair meals';
+ function line(i){
+ const result=f.won[i]>=0?' · ate at #'+f.won[i]:f.failed[i]?' · no quorum':'';
+ return '<div class="'+(i===s?'s':'r')+'">'+(i===s?'S':'R')+' '+(f.energy[i]?'heard '+(f.heard[i]||'–')+' · sent '+(f.sent[i]||'–')+' · '+actions[f.act[i]]+result:'inactive')+'</div>'
+ }
+ el('detail'+n).innerHTML=line(s)+line(r)+(f.won[s]>=0&&f.won[s]===f.won[r]?'<b>Shared harvest at #'+f.won[s]+'</b>':'')
+ });
+ const a=record.paths.target[0].act[r];
+ el('explain').textContent='First target response: '+actions[a]+'. '+(a>=1&&a<=4?'Overrides change only the first movement request. Walls and collisions still apply.':'No target movement to override. Restore follows silence. Block and forced directions follow the target.');
+}
+function seek(v){pause();time.value=Math.min(32,Math.max(-8,v));draw()}
+function loop(now){if(running&&now-last>=1000/+el('speed').value){last=now;time.value=+time.value+1;draw();if(+time.value>=32)pause()}requestAnimationFrame(loop)}
+el('cases').onchange=loadCase;arm.onchange=draw;time.oninput=()=>seek(+time.value);
+el('play').onclick=()=>{if(running)return pause();if(+time.value===32)seek(-8);running=true;el('play').textContent='Pause'};
+el('prev').onclick=()=>seek(+time.value-1);el('next').onclick=()=>seek(+time.value+1);
+el('zoom').onclick=()=>{wide=!wide;el('zoom').textContent=wide?'Follow pair':'Full island';draw()};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>seek(+b.dataset.t));
+document.onkeydown=e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek(+time.value+(e.key==='ArrowLeft'?-1:1))}};
+loadCase();requestAnimationFrame(loop)
+</script></html>
