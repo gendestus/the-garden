@@ -116,3 +116,11 @@ This link was selected after G003-D. See the [protocol](FirstWord.md). Developme
 I expect natural target marks in 3405 and 3403 to reduce repeat failed attempts by decision 4 among listeners who just failed, relative to silence. Across all selected encounters I expect more island meals by decision 128, with some gains going to bystanders. I expect the same directions for a single translated foreign delivery relative to leaving it untranslated, though the effect may be small.
 
 The congestion and exploration measures test competing explanations. See the [protocol](Restless.md). Development checks used separate islands.
+
+## G003-G · The Four-Tick Mystery
+
+I expect more shared harvests through tick four after a natural target delivery than after suppression in each native population. On mixed islands I predict the same direction for one translated delivery versus raw contact. Where pair meals increase, I expect simultaneous shared meals to account for more than half the net increase.
+
+I expect restoring the first target movement request under silence to recover some of the shared harvest gain, and blocking the request or averaging over random directions to reduce it. The 32-tick comparisons and third-party roster changes are exploratory.
+
+See the [protocol](FourTicks.md). These predictions follow G003-F. Reduced software checks used separate islands.
