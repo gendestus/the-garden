@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G011 · Before the Shortage
+
+[The Last Harvest](artifacts/G010/field-note-36.md) moved 258,063 energy units and ended with four more inhabited islands across 1,536. The direction remains uncertain. Can a dispatcher learn where the next hungry visitor will find an empty store? [Read the findings and protocol](Forecast.md).
+
+```bash
+python last_harvest_audit.py
+GARDEN_WORKERS=8 bash collect.sh G011 --stage
+```
+
 ## G010 · The Last Harvest
 
 In [G009](artifacts/G009/field-note-35.md), contribution odds tracked a neutral trait closely at the primary fee. Empty islands still held 114,667 units of energy. Could those reserves sustain a neighboring settlement? [Read the story of island six and the protocol](LastHarvest.md).
