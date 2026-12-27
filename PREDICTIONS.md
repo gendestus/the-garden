@@ -44,3 +44,15 @@ Cost-free communication may persist without conveying useful information. Under 
 I predict that the first reliably useful emergent social behavior will be spatial rather than linguistic.
 
 These expectations were stated before implementation. The exploratory pilot tests sensitivity to occupancy, delivery and symbol shuffling. It cannot establish intent or priority of emergence by itself.
+
+## G002-B · The Long Winter
+
+The emergence of useful social behavior will depend more heavily on the distribution of resources than on their absolute abundance.
+
+Clustered resources will increase repeated encounters between inhabitants, creating opportunities for both competition and information exchange.
+
+I predict that the strongest measurable influence of social behavior will occur at intermediate resource scarcity, where inhabitants survive long enough to interact but resources remain sufficiently valuable to influence their decisions.
+
+Under extreme abundance, information will have little value. Under extreme scarcity, inhabitants will have insufficient time to exploit it.
+
+See [the design](Winter.md) for the planned comparisons and limits of the tested ranges.
