@@ -166,3 +166,9 @@ See the [protocol](Audience.md).
 When 3 arrives naturally in population 3405, I predict more shared harvests on the second decision after delivery if we keep 3 than if we replace it with 7. Other contrasts and cohorts are exploratory. G003-M motivated this prediction. Software checks used separate splits.
 
 See the [protocol](Wild.md).
+
+## G003-O · Other Partners
+
+Where 7 arrives naturally in 3405, I predict more shared harvests through decision 32 when we preserve 7 than when we substitute 3. G003-N suggested this reversal in an exploratory comparison. The silence control and accounting for other partners are exploratory. Software checks used separate splits.
+
+See the [protocol](Partners.md).

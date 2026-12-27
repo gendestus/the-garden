@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-O · Other Partners
+
+[In the Wild](artifacts/G003-N/field-note-28.md) revealed an early advantage that reversed in some encounters. Did the original partners eat less or eat with someone else? [Read the findings and protocol](Partners.md).
+
+```bash
+python wild_audit.py
+GARDEN_WORKERS=8 bash collect.sh G003-O --stage
+```
+
 ## G003-N · In the Wild
 
 [Who Heard It?](artifacts/G003-M/field-note-27.md) traced most of the early gain to the listener. Does 3 help when it arrives naturally? [Read the findings and protocol](Wild.md).
