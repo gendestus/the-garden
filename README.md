@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-G · The Four-Tick Mystery
+
+Did sender and listener earn their meals together? Read the [protocol](FourTicks.md) and [predictions](PREDICTIONS.md). Use the G003 environment and published `artifacts/G003-B/policies.json`. No retraining required.
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G003-G --stage
+git diff --cached --stat
+```
+
+Open `artifacts/G003-G/casebook.html` locally for synchronized counterfactual replays. Repeat collection to resume from completed blocks of 16 islands. Review seven outputs including Field Note 21. Omit `--stage` to leave the index untouched.
+
 ## G003-F · The Restless Orchard
 
 Who benefits from one message? Read the [protocol](Restless.md) and [predictions](PREDICTIONS.md). Use the G003 environment and the published `artifacts/G003-B/policies.json`. No retraining required.
