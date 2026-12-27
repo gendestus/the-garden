@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-C · The Meaning of Silence
+
+Does the survival benefit of speech depend on the symbol, speaker or timing? Read the [protocol](Silence.md) and [predictions](PREDICTIONS.md). Use the G003 environment and published `artifacts/G003-B/policies.json`. No retraining is needed.
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G003-C --stage
+git diff --cached --stat
+```
+
+Repeat to reuse completed jobs. Review ten files under `artifacts/G003-C`, including Field Note 17 and the vocabulary chart. Omit `--stage` to leave the index untouched.
+
 ## G003-B · The Long Apprenticeship
 
 Does coordination change with sixteen times as much training? Read the [protocol](Apprenticeship.md) and [predictions](PREDICTIONS.md). Use the existing G003 environment. This separate exploratory run requires no earlier artifacts.
