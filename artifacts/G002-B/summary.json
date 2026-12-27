@@ -1,0 +1,88 @@
+{
+  "study": "G002-B v1",
+  "seeds": [
+    2201,
+    2202,
+    2203,
+    2204
+  ],
+  "updates": 192,
+  "evaluation": 24,
+  "batch": 8,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "rng": "PCG64",
+  "hashes": {
+    "winter": "177c10c8ce7233f7f7671501b0739d6ab92899c9590f37bb65db5f2170de7c0a",
+    "winter_study": "61f0f89e53f96db79712292ca1a309c19ec4f879e7758f760c2b12c1a7579b6b",
+    "island": "ba319a45ef9fba477a3e37a7c2502ba42ca7fe814fddbdc12432c53379a550dc",
+    "island_policy": "e457e02618680578715f89fc8f2002956317dc0218f4b2b6614fcbdd64640dae",
+    "signaling": "1492ab68cb77ad7f0b56acfe3653286ce3a34a17aa0c800f511707947cc2f709"
+  },
+  "contrasts": [
+    {
+      "seed": 2201,
+      "metric": "delivery",
+      "cluster_minus_dispersed": -0.5796644422743058,
+      "middle_minus_extremes": -1.3362036810980906,
+      "layout_sd": 0.2898322211371529,
+      "abundance_sd": 0.725865071196508
+    },
+    {
+      "seed": 2201,
+      "metric": "visibility",
+      "cluster_minus_dispersed": 0.3036499023437491,
+      "middle_minus_extremes": -0.7199181450737856,
+      "layout_sd": 0.15182495117187456,
+      "abundance_sd": 0.6019879696577826
+    },
+    {
+      "seed": 2202,
+      "metric": "delivery",
+      "cluster_minus_dispersed": -0.6414342809606464,
+      "middle_minus_extremes": 0.3662533230251741,
+      "layout_sd": 0.3207171404803232,
+      "abundance_sd": 0.1991672370457025
+    },
+    {
+      "seed": 2202,
+      "metric": "visibility",
+      "cluster_minus_dispersed": -0.441148546006942,
+      "middle_minus_extremes": -0.11528862847222143,
+      "layout_sd": 0.220574273003471,
+      "abundance_sd": 0.9275554620518511
+    },
+    {
+      "seed": 2203,
+      "metric": "delivery",
+      "cluster_minus_dispersed": 0.21085385923032296,
+      "middle_minus_extremes": -1.286612616644966,
+      "layout_sd": 0.10542692961516148,
+      "abundance_sd": 1.0323483627361258
+    },
+    {
+      "seed": 2203,
+      "metric": "visibility",
+      "cluster_minus_dispersed": -0.016897696035878873,
+      "middle_minus_extremes": -0.39880540635850736,
+      "layout_sd": 0.008448848017939437,
+      "abundance_sd": 0.5054397716709156
+    },
+    {
+      "seed": 2204,
+      "metric": "delivery",
+      "cluster_minus_dispersed": -0.8045902958622685,
+      "middle_minus_extremes": 0.22112528483073113,
+      "layout_sd": 0.40229514793113424,
+      "abundance_sd": 0.6445387781735596
+    },
+    {
+      "seed": 2204,
+      "metric": "visibility",
+      "cluster_minus_dispersed": -1.274956597222223,
+      "middle_minus_extremes": 0.025134616427953116,
+      "layout_sd": 0.6374782986111115,
+      "abundance_sd": 0.7343658123639744
+    }
+  ]
+}
