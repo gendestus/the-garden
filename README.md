@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-F · The Restless Orchard
+
+Who benefits from one message? Read the [protocol](Restless.md) and [predictions](PREDICTIONS.md). Use the G003 environment and the published `artifacts/G003-B/policies.json`. No retraining required.
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G003-F --stage
+git diff --cached --stat
+```
+
+Repeat to resume from completed blocks of 16 islands. Review the seven outputs under `artifacts/G003-F`, including Field Note 20 and the trajectory chart. Omit `--stage` to leave the index untouched.
+
 ## G003-E · The First Word
 
 Can one translated mark recover the survival benefit of a full dictionary? Read the [protocol](FirstWord.md) and [predictions](PREDICTIONS.md). Use the G003 environment and the published `artifacts/G003-B/policies.json`. No retraining required.
