@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G006 · The Crossing
+
+[After the Founders](artifacts/G005/field-note-31.md) found few mixed islands still carrying both policies. Can a temporary crossing keep more islands inhabited? [Read the findings and protocol](Crossing.md).
+
+```bash
+python generations_audit.py
+GARDEN_WORKERS=8 bash collect.sh G006 --stage
+```
+
 ## G005 · After the Founders
 
 [The Lean Season](artifacts/G004/field-note-30.md) exposed a survival gap between mixed and single-policy communities. What survives the founders? [Read the findings and protocol](Generations.md).

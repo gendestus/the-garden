@@ -184,3 +184,9 @@ See the [protocol](Season.md).
 With communication intact, I predict lower mean living population in mixed communities than in the matched average of their two single-policy controls over decisions 513–2048. The G004 descriptive survival gap motivated this test. Blocked delivery, coexistence and lineage outcomes are exploratory. Software checks used separate splits.
 
 See the [protocol](Generations.md).
+
+## G006 · The Crossing
+
+I predict more occupied islands per region at decision 2048 with a single opportunity to relocate two residents after founder turnover. The primary comparison covers all 28 different-policy pairings, including regions where the transfer rule never fires. Donor costs, destination ancestry and same-policy controls are exploratory. Software checks used separate splits.
+
+See the [protocol](Crossing.md).
