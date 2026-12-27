@@ -130,3 +130,9 @@ See the [protocol](FourTicks.md). These predictions follow G003-F. Reduced softw
 I predict more shared harvests on tick two in 3405 when listeners use mark 6's direction preferences than when they borrow the silent listener's direction preferences at the same movement rate. The primary contrast is target minus allocation. The horizontal bias and timing in G003-G motivated this choice. All other comparisons are exploratory. Software checks used separate islands.
 
 See the [protocol](WhichWay.md).
+
+## G003-I · The Second Knock
+
+After erasing the first delivery in 3405, I predict that allowing later copies of mark 6 from the original sender will increase shared harvests through tick 32 compared with erasing those copies too. The primary comparison includes all eligible islands. G003-H same-site catch-up motivated the prediction. Reduced checks used separate islands.
+
+See the [protocol](SecondKnock.md).
