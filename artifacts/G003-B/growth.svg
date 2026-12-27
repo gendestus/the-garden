@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 690">
+<rect width="840" height="690" fill="#faf8ef"/>
+<g font-family="sans-serif" font-size="15" fill="#213833">
+<text x="32" y="35" font-size="23">The Long Apprenticeship</text>
+<text x="32" y="62">Paired differences by training update · 95% seed intervals</text>
+<text x="32" y="98" font-weight="bold">Extra early joint harvests per island after joint training</text>
+<text x="78" y="310.0" text-anchor="end">-0.21</text><path d="M90 305.0H808" stroke="#aab8b4"/>
+<text x="78" y="302.5376547687182" text-anchor="end">0.00</text><path d="M90 297.5376547687182H808" stroke="#aab8b4"/>
+<text x="78" y="125.0" text-anchor="end">4.93</text><path d="M90 120.0H808" stroke="#aab8b4"/>
+<path d="M120.0 305.0V254.09384721407469" stroke="#57918b" stroke-width="4"/>
+<circle cx="120.0" cy="279.54692360703734" r="5" fill="#00483f"/><text x="120.0" y="335" text-anchor="middle">32</text>
+<path d="M228.33333333333331 299.7181351173896V253.75360860865985" stroke="#57918b" stroke-width="4"/>
+<circle cx="228.33333333333331" cy="276.7358718630247" r="5" fill="#00483f"/><text x="228.33333333333331" y="335" text-anchor="middle">64</text>
+<path d="M336.66666666666663 269.56420078512804V224.59435114225485" stroke="#57918b" stroke-width="4"/>
+<circle cx="336.66666666666663" cy="247.07927596369143" r="5" fill="#00483f"/><text x="336.66666666666663" y="335" text-anchor="middle">128</text>
+<path d="M445.0 243.26586298974V185.11407812774735" stroke="#57918b" stroke-width="4"/>
+<circle cx="445.0" cy="214.18997055874365" r="5" fill="#00483f"/><text x="445.0" y="335" text-anchor="middle">256</text>
+<path d="M553.3333333333333 230.5135713899993V164.69595914813897" stroke="#57918b" stroke-width="4"/>
+<circle cx="553.3333333333333" cy="197.60476526906913" r="5" fill="#00483f"/><text x="553.3333333333333" y="335" text-anchor="middle">512</text>
+<path d="M661.6666666666666 208.26544214058472V147.87046915577795" stroke="#57918b" stroke-width="4"/>
+<circle cx="661.6666666666666" cy="178.06795564818134" r="5" fill="#00483f"/><text x="661.6666666666666" y="335" text-anchor="middle">1024</text>
+<path d="M770.0 192.5646092641669V120.0" stroke="#57918b" stroke-width="4"/>
+<circle cx="770.0" cy="156.28230463208345" r="5" fill="#00483f"/><text x="770.0" y="335" text-anchor="middle">2048</text>
+<polyline fill="none" stroke="#00483f" stroke-width="2" points="120.0,279.54692360703734 228.33333333333331,276.7358718630247 336.66666666666663,247.07927596369143 445.0,214.18997055874365 553.3333333333333,197.60476526906913 661.6666666666666,178.06795564818134 770.0,156.28230463208345"/>
+<text x="32" y="393" font-weight="bold">Extra ticks per inhabitant with message delivery intact</text>
+<text x="78" y="605.0" text-anchor="end">-21.97</text><path d="M90 600.0H808" stroke="#aab8b4"/>
+<text x="78" y="540.3679362166639" text-anchor="end">0.00</text><path d="M90 535.3679362166639H808" stroke="#aab8b4"/>
+<text x="78" y="420.0" text-anchor="end">40.91</text><path d="M90 415.0H808" stroke="#aab8b4"/>
+<path d="M120.0 549.3283457960911V518.7542492535413" stroke="#57918b" stroke-width="4"/>
+<circle cx="120.0" cy="534.0412975248162" r="5" fill="#00483f"/><text x="120.0" y="630" text-anchor="middle">32</text>
+<path d="M228.33333333333331 555.8486591401708V521.6978186402602" stroke="#57918b" stroke-width="4"/>
+<circle cx="228.33333333333331" cy="538.7732388902155" r="5" fill="#00483f"/><text x="228.33333333333331" y="630" text-anchor="middle">64</text>
+<path d="M336.66666666666663 556.2728339226248V527.2137099008924" stroke="#57918b" stroke-width="4"/>
+<circle cx="336.66666666666663" cy="541.7432719117586" r="5" fill="#00483f"/><text x="336.66666666666663" y="630" text-anchor="middle">128</text>
+<path d="M445.0 600.0V456.3590451155027" stroke="#57918b" stroke-width="4"/>
+<circle cx="445.0" cy="528.1795225577513" r="5" fill="#00483f"/><text x="445.0" y="630" text-anchor="middle">256</text>
+<path d="M553.3333333333333 566.5851193849322V471.541442485383" stroke="#57918b" stroke-width="4"/>
+<circle cx="553.3333333333333" cy="519.0632809351576" r="5" fill="#00483f"/><text x="553.3333333333333" y="630" text-anchor="middle">512</text>
+<path d="M661.6666666666666 555.5460336158881V438.75045448402733" stroke="#57918b" stroke-width="4"/>
+<circle cx="661.6666666666666" cy="497.1482440499577" r="5" fill="#00483f"/><text x="661.6666666666666" y="630" text-anchor="middle">1024</text>
+<path d="M770.0 524.46256768138V415.0" stroke="#57918b" stroke-width="4"/>
+<circle cx="770.0" cy="469.73128384069" r="5" fill="#00483f"/><text x="770.0" y="630" text-anchor="middle">2048</text>
+<polyline fill="none" stroke="#00483f" stroke-width="2" points="120.0,534.0412975248162 228.33333333333331,538.7732388902155 336.66666666666663,541.7432719117586 445.0,528.1795225577513 553.3333333333333,519.0632809351576 661.6666666666666,497.1482440499577 770.0,469.73128384069"/>
+<text x="32" y="670">Each step doubles training. Zero means no average difference.</text>
+</g></svg>

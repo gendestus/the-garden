@@ -1,0 +1,35 @@
+{
+  "batch": 8,
+  "checkpoints": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "code": {
+    "apprenticeship": "d86bd0500569a339d9c93698507d63d4a25c13dbd181fa3008540070e8a388ca",
+    "apprenticeship_study": "041c8ae3ffaaf4dab6e3d10eab98fa867f4ccea74e0db5934702203ed0dc7c66",
+    "commons": "15134e2a6c2ff0035bafd70a0154a4f3f25b772f67216edf435121691dbe8ee8",
+    "commons_study": "d67c9d8b4688cb036e12534d6b2d09ebf0ee6fb1b5e055a6378157ac5f2382af",
+    "island": "7cd02d80dee3e8e147e97906d18db0570117196c4fd9e498c7b23bc0d518cc47",
+    "island_policy": "77d930e75549e823cd884a9cb26a73c2cc53743fe81a3ef617e8199654103481",
+    "signaling": "1492ab68cb77ad7f0b56acfe3653286ce3a34a17aa0c800f511707947cc2f709"
+  },
+  "evaluation": 32,
+  "numpy": "2.3.5",
+  "python": "3.13.5",
+  "scipy": "1.17.0",
+  "seeds": [
+    3401,
+    3402,
+    3403,
+    3404,
+    3405,
+    3406,
+    3407,
+    3408
+  ]
+}
