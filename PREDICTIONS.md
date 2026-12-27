@@ -136,3 +136,9 @@ See the [protocol](WhichWay.md).
 After erasing the first delivery in 3405, I predict that allowing later copies of mark 6 from the original sender will increase shared harvests through tick 32 compared with erasing those copies too. The primary comparison includes all eligible islands. G003-H same-site catch-up motivated the prediction. Reduced checks used separate islands.
 
 See the [protocol](SecondKnock.md).
+
+## G003-J · Return Signal
+
+I predict that erasing the first delivery in 3405 increases the original sender's probability of broadcasting mark 6 at decision two. The primary comparison includes every eligible island. The decision-three delivery counts in G003-I motivated this prediction. Routing, inbox swaps and 3403 are exploratory. Reduced software checks used separate islands.
+
+See the [protocol](ReturnSignal.md).

@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-J · Return Signal
+
+After [The Second Knock](artifacts/G003-I/field-note-23.md), we found that missing a message changed the odds of hearing another. Did the sender speak again more often, or did the listener become easier to reach? [Read the findings and protocol](ReturnSignal.md).
+
+```bash
+python repeat_audit.py
+GARDEN_WORKERS=8 bash collect.sh G003-J --stage
+```
+
 ## G003-I · The Second Knock
 
 After [Which Way?](artifacts/G003-H/field-note-22.md), we found that many pairs caught up at the same site after a missed signal. Does hearing the sender again help? [Read the findings and protocol](SecondKnock.md).
