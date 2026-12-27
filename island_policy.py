@@ -31,8 +31,10 @@ def sample(logits, gen):
     return actions, (actions[:,:,None] == np.arange(p.shape[-1]))-p
 
 
-def decide(world, cells, memory, weights, channel, scores=None):
+def decide(world, cells, memory, weights, channel, scores=None, *, body_order=None):
     x, geo, memory = features(world, cells, memory)
+    if body_order is not None:
+        geo[..., 1] = np.take_along_axis(geo[..., 1], body_order, axis=-1)
     logits = x @ weights[:-4].reshape(FEATURES, 15)
     logits[:,:,1:5] += geo @ weights[-4:-1]
     logits[:,:,5] += weights[-1]*x[:,:,2]

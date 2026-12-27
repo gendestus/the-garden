@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## Phase Two · G002-D · The Accidental Compass
+
+Do wandering ghosts help inhabitants explore? See the [protocol](Compass.md) and [predictions](PREDICTIONS.md). Use the existing NumPy environment and the published `artifacts/G002-B/policies.json`.
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G002-D --stage
+git diff --cached --stat
+```
+
+This CPU study defaults to four workers. Repeat to reuse completed jobs. Review six outputs under `artifacts/G002-D`, including Field Note 13 and the seed chart. Omit `--stage` to keep the Git index untouched.
+
 ## Phase Two · G002-C · The Company We Keep
 
 Can a neighbor help just by being visible? Read the [protocol](Company.md) and [predictions](PREDICTIONS.md). Use the existing NumPy environment and the published `artifacts/G002-B/policies.json`.
