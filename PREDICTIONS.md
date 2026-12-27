@@ -142,3 +142,9 @@ See the [protocol](SecondKnock.md).
 I predict that erasing the first delivery in 3405 increases the original sender's probability of broadcasting mark 6 at decision two. The primary comparison includes every eligible island. The decision-three delivery counts in G003-I motivated this prediction. Routing, inbox swaps and 3403 are exploratory. Reduced software checks used separate islands.
 
 See the [protocol](ReturnSignal.md).
+
+## G003-K · The Reply
+
+After the first 6 is erased in 3405, I predict more shared harvests through decision eight when the original listener's delivered reply is replaced with 7 than with 3. Include all eligible encounters. I also expect intercepting the next 6 to reduce the gap, an exploratory prediction. The G003-J reply switches motivated this study. Reduced checks used separate islands.
+
+See the [protocol](Reply.md).
