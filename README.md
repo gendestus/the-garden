@@ -6,6 +6,17 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G004 · The Lean Season
+
+[Read the G003 retrospective](dispatches/G003-Retrospective.md) and [Field Note 29](artifacts/G003-O/field-note-29.md).
+
+When every food source requires cooperation, does communication help whole communities survive? [Read the protocol](Season.md) and [prediction](PREDICTIONS.md). This study uses the published G003-B policies.
+
+```bash
+python partners_audit.py
+GARDEN_WORKERS=8 bash collect.sh G004 --stage
+```
+
 ## G003-O · Other Partners
 
 [In the Wild](artifacts/G003-N/field-note-28.md) revealed an early advantage that reversed in some encounters. Did the original partners eat less or eat with someone else? [Read the findings and protocol](Partners.md).

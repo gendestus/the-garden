@@ -172,3 +172,9 @@ See the [protocol](Wild.md).
 Where 7 arrives naturally in 3405, I predict more shared harvests through decision 32 when we preserve 7 than when we substitute 3. G003-N suggested this reversal in an exploratory comparison. The silence control and accounting for other partners are exploratory. Software checks used separate splits.
 
 See the [protocol](Partners.md).
+
+## G004 · The Lean Season
+
+I predict the survival benefit of delivered versus blocked communication will be larger during a temporary loss of solo food than under the normal food schedule. The primary comparison weights all eight single-population controllers equally and counts remaining life through recovery. Mixed communities and shuffled messages are exploratory. Software checks used separate splits.
+
+See the [protocol](Season.md).
