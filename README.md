@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G010 · The Last Harvest
+
+In [G009](artifacts/G009/field-note-35.md), contribution odds tracked a neutral trait closely at the primary fee. Empty islands still held 114,667 units of energy. Could those reserves sustain a neighboring settlement? [Read the story of island six and the protocol](LastHarvest.md).
+
+```bash
+python inheritance_audit.py
+GARDEN_WORKERS=8 bash collect.sh G010 --stage
+```
+
 ## G009 · A Changing Inheritance
 
 In [Who Pays?](artifacts/G008/field-note-34.md), contributor families left more descendants at a fee of two and fewer at eight. What if every founder begins with a coin flip and descendants can inherit different odds? [Read the findings and protocol](Inheritance.md).
