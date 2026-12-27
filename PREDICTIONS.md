@@ -208,3 +208,9 @@ See the [protocol](Contributors.md).
 At a fee of two with mutation, I predict a positive mean contribution probability minus neutral probability summed across living agents per starting island and divided by 16 at decision 2048. Extinctions count as zero. Average within map over eight controllers before computing the 95% interval. Other outcomes are exploratory. Software checks use separate maps.
 
 See the [protocol](Inheritance.md).
+
+## G010 · The Last Harvest
+
+I predict that transferring abandoned reserves increases inhabited islands per four-island region at decision 2,048. Include empty regions and average the paired relay minus local difference over controllers within region before computing the 95% interval. Other measures are exploratory. Software checks use separate maps.
+
+See the [protocol](LastHarvest.md).
