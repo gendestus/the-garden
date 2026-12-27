@@ -154,3 +154,9 @@ See the [protocol](Reply.md).
 After the first 6 is lost in 3405, I predict more shared harvests through decision eight when the delivered reply is erased than when it is replaced with 7. Include all eligible islands. The tick-four count and the contributions of action, broadcast and memory are exploratory. G003-K motivated this comparison. Software checks use a separate split.
 
 See the [protocol](Quiet.md).
+
+## G003-M · Who Heard It?
+
+I predict that changing the sender's next delivered 7 to 3 for the original listener alone will increase shared harvests on tick four versus unchanged delivery. Include all eligible 3405 islands. The G003-L broadcast decomposition motivated this prediction. Other recipients and muting are exploratory. Software checks used separate splits.
+
+See the [protocol](Audience.md).
