@@ -214,3 +214,9 @@ See the [protocol](Inheritance.md).
 I predict that transferring abandoned reserves increases inhabited islands per four-island region at decision 2,048. Include empty regions and average the paired relay minus local difference over controllers within region before computing the 95% interval. Other measures are exploratory. Software checks use separate maps.
 
 See the [protocol](LastHarvest.md).
+
+## G011 · Before the Shortage
+
+I predict that learned routing sustains more residents per four-island region than random delivery over decisions 513–2,048. Include empty regions and average paired controller differences within each of 48 regions before computing the 95% interval. Local storage and final occupancy are descriptive. Training, evaluation and software checks use separate maps.
+
+See the [protocol](Forecast.md).
