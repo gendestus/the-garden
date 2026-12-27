@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-N · In the Wild
+
+[Who Heard It?](artifacts/G003-M/field-note-27.md) traced most of the early gain to the listener. Does 3 help when it arrives naturally? [Read the findings and protocol](Wild.md).
+
+```bash
+python audience_audit.py
+GARDEN_WORKERS=8 bash collect.sh G003-N --stage
+```
+
 ## G003-M · Who Heard It?
 
 [The Quiet Fourth Tick](artifacts/G003-L/field-note-26.md) traced the early advantage to the sender’s next broadcast. Did it matter who heard it? [Read the findings and protocol](Audience.md).
