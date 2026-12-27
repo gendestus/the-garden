@@ -1,0 +1,33 @@
+{
+  "block": 16,
+  "code": {
+    "Quiet.md": "1ef777074ab3112002bc3b839e91ee9018ef9711f24abef377fbd5140755f8d9",
+    "apprenticeship.py": "d86bd0500569a339d9c93698507d63d4a25c13dbd181fa3008540070e8a388ca",
+    "apprenticeship_study.py": "041c8ae3ffaaf4dab6e3d10eab98fa867f4ccea74e0db5934702203ed0dc7c66",
+    "commons.py": "15134e2a6c2ff0035bafd70a0154a4f3f25b772f67216edf435121691dbe8ee8",
+    "commons_study.py": "d67c9d8b4688cb036e12534d6b2d09ebf0ee6fb1b5e055a6378157ac5f2382af",
+    "first_word.py": "5e33eba95b21408b8e0d555fbbdbaf99ba28ad5be32685d780b5e5a1ada50670",
+    "four_ticks.py": "03af91c9271f14f7c140f675a625bc5ddbf0973499998b68eb434284b8910b30",
+    "island.py": "7cd02d80dee3e8e147e97906d18db0570117196c4fd9e498c7b23bc0d518cc47",
+    "island_policy.py": "77d930e75549e823cd884a9cb26a73c2cc53743fe81a3ef617e8199654103481",
+    "quiet_study.py": "58ba3f3eb432cf852896feca98520b7db4305171f25628b26b695e47c903ef1d",
+    "reply_study.py": "e59c63a49d2f0524042e6f80f2111049ef1672fdd0b9dd93d6e9702f0b7c6f94",
+    "restless.py": "18bc71741a5fdab194a710a5d3445d29bea0b77aa6d3c0e695cc1d9389ee80ad",
+    "restless_study.py": "38ecbf4da0412af513ede9d7faf5d4b3f95f1cf48247c342b9f374d58fa4fae0",
+    "return_signal_study.py": "2573283a0f946444eb063d73046c187c60996202b7b6a175dc71307f05385fe3",
+    "rosetta.py": "b31cd9c9235662dada38ec71d2afb50276ca93660f314004e172c46e5fdca8bd",
+    "second_knock_study.py": "960f184ddb54ae11a4b7a0e4d214f7560134809f56973756c8a9ffebca9360e0",
+    "signaling.py": "1492ab68cb77ad7f0b56acfe3653286ce3a34a17aa0c800f511707947cc2f709",
+    "silence.py": "270067858a26e7f871664d561177aa3681f2317c930dd538f018e6149a3d37d6",
+    "silence_study.py": "df7ae6b5f7da370581f06a8407085deea5dc74b9f716cfc045c7774cf5a2e5e2"
+  },
+  "count": 1536,
+  "groups": [
+    3405
+  ],
+  "numpy": "2.3.5",
+  "python": "3.13.5",
+  "scipy": "1.17.0",
+  "source": "23081b575da46d2fe71b8ff0fdf9399c516b6ea732cd3ba66be0bf8877fe4416",
+  "split": 191
+}
