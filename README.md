@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-K · The Reply
+
+In [Return Signal](artifacts/G003-J/field-note-24.md), erasing mark 6 often changed the listener's reply from 3 to 7. Does that switch help the pair eat together? [Read the findings and protocol](Reply.md).
+
+```bash
+python feedback_audit.py
+GARDEN_WORKERS=8 bash collect.sh G003-K --stage
+```
+
 ## G003-J · Return Signal
 
 After [The Second Knock](artifacts/G003-I/field-note-23.md), we found that missing a message changed the odds of hearing another. Did the sender speak again more often, or did the listener become easier to reach? [Read the findings and protocol](ReturnSignal.md).
