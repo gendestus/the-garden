@@ -102,3 +102,11 @@ Cross-population comparisons are exploratory. See the [protocol](Silence.md). Re
 Following G003-C, I predict that 3405 listeners will attempt harvest more often with mark 7 than with 6 or 3 in matched states. I expect 6 and 3 to favor movement and expect survival costs from replacing these minority marks with 7. I suspect scarcity of a mark alone will be a poor guide to its utility.
 
 Translation and the 3403 comparison are exploratory. Both populations were selected after G003-C. A reduced software check used separate maps before full collection. See the [protocol](Rosetta.md).
+
+## G003-E · The First Word
+
+I predict that translating only 3405's 6 and 3403's 8 in their respective directions will recover at least half the positive full-dictionary survival gain over raw contact at update 2,048. I also expect dictionaries retaining this link to outperform their matched broken controls on average.
+
+For each final population I expect more shared harvests at the sender's site within 32 decisions when the first qualifying target delivery is retained than when it is suppressed. The artificial speaker and developmental trajectories are exploratory.
+
+This link was selected after G003-D. See the [protocol](FirstWord.md). Development checks used separate maps.
