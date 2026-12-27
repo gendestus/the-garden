@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-B · The Long Apprenticeship
+
+Does coordination change with sixteen times as much training? Read the [protocol](Apprenticeship.md) and [predictions](PREDICTIONS.md). Use the existing G003 environment. This separate exploratory run requires no earlier artifacts.
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G003-B --stage
+git diff --cached --stat
+```
+
+Eight fresh seed pairs train for 2,048 updates per policy. Repeat the same command to resume from local checkpoints saved every 16 updates. This CPU study defaults to four workers. Review the eight outputs in `artifacts/G003-B`, including Field Note 16 and its chart. Omit `--stage` to leave the index untouched.
+
 ## G003 · The First Commons
 
 Can inhabitants learn to harvest together? Read the [protocol](Commons.md) and [predictions](PREDICTIONS.md). Use Python 3.12 or 3.13. The analysis adds SciPy.
