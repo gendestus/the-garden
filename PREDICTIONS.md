@@ -196,3 +196,9 @@ See the [protocol](Crossing.md).
 I predict higher mean living population over decisions 513–2048 in mixed communities with local surplus storage than with the original discard rule. Removing or relocating reserves at turnover and single-policy outcomes are exploratory. Software checks used separate splits.
 
 See the [protocol](Granary.md).
+
+## G008 · Who Pays?
+
+At a cost of two personal energy units per deposit, I predict more living contributor descendants than noncontributor descendants per starting island at decision 2048. Include extinctions and reverse founder assignments on matched maps. Other fees and population outcomes are exploratory. Software checks used separate splits.
+
+See the [protocol](Contributors.md).
