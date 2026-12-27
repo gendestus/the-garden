@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## Phase Two · G002-B · The Long Winter
+
+Read [the design](Winter.md) and [the predictions](PREDICTIONS.md). In the existing NumPy environment run
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G002-B --stage
+git diff --cached --stat
+```
+
+This CPU study trains 72 policies for 192 updates each. The example uses eight workers. Omit the environment variable for four. No pilot files are required. Progress lines show the starting update of each job. Repeat the command to resume from local checkpoints after interruption. The collector stages ten outputs under artifacts/G002-B, including the chart and Field Note 11. Review the files before publishing. Omit --stage to leave the Git index untouched.
+
 ## Phase Two · G002 island pilot
 
 See [the pilot design](Island-Pilot.md) and [predictions](PREDICTIONS.md). Use the existing NumPy environment. From the repository root run
