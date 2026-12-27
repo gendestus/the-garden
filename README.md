@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-I · The Second Knock
+
+After [Which Way?](artifacts/G003-H/field-note-22.md), we found that many pairs caught up at the same site after a missed signal. Does hearing the sender again help? [Read the findings and protocol](SecondKnock.md).
+
+```bash
+python catchup.py
+GARDEN_WORKERS=8 bash collect.sh G003-I --stage
+```
+
 ## G003-H · Which Way?
 
 [Field Note 21](artifacts/G003-G/field-note-21.md) found that partners often ate together after a signal. Does the listener need help choosing a direction, or just a reason to move? [Read the follow-up and protocol](WhichWay.md).
