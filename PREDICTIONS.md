@@ -160,3 +160,9 @@ See the [protocol](Quiet.md).
 I predict that changing the sender's next delivered 7 to 3 for the original listener alone will increase shared harvests on tick four versus unchanged delivery. Include all eligible 3405 islands. The G003-L broadcast decomposition motivated this prediction. Other recipients and muting are exploratory. Software checks used separate splits.
 
 See the [protocol](Audience.md).
+
+## G003-N · In the Wild
+
+When 3 arrives naturally in population 3405, I predict more shared harvests on the second decision after delivery if we keep 3 than if we replace it with 7. Other contrasts and cohorts are exploratory. G003-M motivated this prediction. Software checks used separate splits.
+
+See the [protocol](Wild.md).
