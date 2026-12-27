@@ -79,14 +79,20 @@ def learn(seed, channel, updates, batch, log):
     state = initialize(seed)
     for i in range(updates):
         w, scores = episode(batch, seed, 1, i, channel, state['x'], True)
-        # Independent islands supply a leave-one-island-out return baseline.
-        means = w.lifetime.mean(axis=1)
-        baseline_return = (means.sum()-means)/(batch-1)
-        advantage = (w.lifetime-baseline_return[:,None])/TICKS
-        ascent = np.einsum('bn,bnk->k', advantage, scores)/(batch*N)
-        old = state['x'].copy()
-        apply_adam(state, '', dict(x=-ascent), i+1)
-        state['x'][:] = old + 10*(state['x']-old)
+        means = improve(state, w, scores, i)
         log.writerow([seed,channel,i+1,means.mean()/TICKS,w.stats['meals'].sum(),
                       w.stats['emitted'].sum(),w.stats['decisions'].sum()])
     return state['x']
+
+
+def improve(state, w, scores, i):
+    batch = w.count
+    # Independent islands supply a leave-one-island-out return baseline.
+    means = w.lifetime.mean(axis=1)
+    baseline_return = (means.sum()-means)/(batch-1)
+    advantage = (w.lifetime-baseline_return[:,None])/TICKS
+    ascent = np.einsum('bn,bnk->k', advantage, scores)/(batch*N)
+    old = state['x'].copy()
+    apply_adam(state, '', dict(x=-ascent), i+1)
+    state['x'][:] = old + 10*(state['x']-old)
+    return means
