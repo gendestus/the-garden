@@ -52,6 +52,13 @@ class Islands:
         cells[:,:,12] &= 3
         return cells
 
+    def harvest(self, actions, alive, priority):
+        food = (self.flat(self.pos)[:,:,None] == self.site_idx[:,None,:])
+        eaten = food & (self.ready[:,None,:] <= self.tick) & ((actions == 5) & alive)[:,:,None]
+        self.ready[eaten.any(axis=1)] = self.tick+32
+        meals = eaten.any(axis=2)
+        return 40*meals
+
     def step(self, actions, marks, channel, *, price=None):
         if channel not in CHANNELS and channel not in ('free_shuffle','free_cut'):
             raise ValueError(channel)
@@ -83,11 +90,9 @@ class Islands:
         move = valid & ~lost
         self.pos[move] = target[move]
 
-        food = (self.flat(self.pos)[:,:,None] == self.site_idx[:,None,:])
-        eaten = food & (self.ready[:,None,:] <= self.tick) & ((actions == 5) & alive)[:,:,None]
-        self.ready[eaten.any(axis=1)] = self.tick+32
-        meals = eaten.any(axis=2)
-        self.energy = np.clip(self.energy-alive.astype(int)-bill+40*meals, 0, 100)
+        gain = self.harvest(actions, alive, priority)
+        meals = gain > 0
+        self.energy = np.clip(self.energy-alive.astype(int)-bill+gain, 0, 100)
         self.lifetime += self.energy > 0
 
         possible = neighbor & (distance <= 4) & speaking[:,None,:]
