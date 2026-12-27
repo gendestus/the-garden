@@ -52,13 +52,19 @@ class Islands:
         cells[:,:,12] &= 3
         return cells
 
-    def step(self, actions, marks, channel):
+    def step(self, actions, marks, channel, *, price=None):
         if channel not in CHANNELS and channel not in ('free_shuffle','free_cut'):
             raise ValueError(channel)
         alive = self.energy > 0
         marks = np.where(alive & (channel != 'silent'), marks, 0)
         speaking = marks > 0
         bill = speaking & (channel not in ('free', 'free_shuffle','free_cut'))
+        if price is not None:
+            if price not in (0, .25, 1):
+                raise ValueError(price)
+            bill = speaking * price
+            if self.stats['cost'].dtype.kind != 'f':
+                self.stats['cost'] = self.stats['cost'].astype(float)
         # Draw every stream at every tick, even when a channel is disabled.
         priority = self.rng[0].random(alive.shape).argsort(axis=1)
         tie = self.rng[1].random((*alive.shape,N))
