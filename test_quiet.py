@@ -1,10 +1,14 @@
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 import unittest
 
 import numpy as np
 
 from four_ticks import Trace
 from island_policy import initialize
-from quiet_study import contributions, factorial, outcomes
+from quiet_study import contributions, factorial, outcomes, publish
 from reply_study import branches
 
 
@@ -34,3 +38,24 @@ class QuietTests(unittest.TestCase):
 
     def test_windows(self):
         self.assertEqual(outcomes([[2,0],[4,1],[8,2],[32,3]]),[3,1,2,4])
+
+    def test_publication_includes_protocol_and_paired_estimates(self):
+        rows = [dict(index=i, event=[1]*12, reply=True, raw=7, actions=[1,5],
+                     marks=[3,6], paths=[[[4,0]] if mask & 1 and i else []
+                                           for mask in range(8)])
+                for i in range(2)]
+        with TemporaryDirectory() as tmp, patch('quiet_study.COUNT',2):
+            out = Path(tmp)
+            publish(out,{3405:rows})
+            protocol = (out/'Quiet.md').read_bytes()
+            self.assertIn(b'G003-L',protocol)
+            self.assertEqual(protocol,Path('Quiet.md').read_bytes())
+            self.assertIn('[Protocol](Quiet.md)',(out/'field-note-26.md').read_text())
+            with (out/'estimates.csv').open(newline='') as f:
+                values = {(r['metric'],r['contrast']):float(r['delta'])
+                          for r in csv.DictReader(f)}
+            self.assertEqual(len(values),40)
+            self.assertEqual(values['by8','quiet_minus_seven'],.5)
+            self.assertAlmostEqual(values['by8','action'],.5)
+            self.assertEqual(values['by8','broadcast'],0)
+            self.assertEqual(values['by8','memory'],0)

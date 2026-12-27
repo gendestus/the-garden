@@ -199,7 +199,7 @@ def main():
     weights = {s:np.asarray(policies[f'{s}-joint']['2048']) for s in GROUPS}
     if any(x.shape!=(PARAMETERS,) or not np.isfinite(x).all() for x in weights.values()):
         raise ValueError('Invalid policy')
-    files = 'island island_policy signaling commons silence silence_study first_word restless restless_study four_ticks second_knock_study rosetta return_signal_study reply_study quiet_study'
+    files = 'island island_policy signaling commons commons_study apprenticeship apprenticeship_study silence silence_study first_word restless restless_study four_ticks second_knock_study rosetta return_signal_study reply_study quiet_study'
     names = [p+'.py' for p in files.split()]+['Quiet.md']
     meta = json.dumps(dict(source=SOURCE,count=COUNT,split=SPLIT,groups=GROUPS,block=BLOCK,
                            python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,

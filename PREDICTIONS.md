@@ -148,3 +148,9 @@ See the [protocol](ReturnSignal.md).
 After the first 6 is erased in 3405, I predict more shared harvests through decision eight when the original listener's delivered reply is replaced with 7 than with 3. Include all eligible encounters. I also expect intercepting the next 6 to reduce the gap, an exploratory prediction. The G003-J reply switches motivated this study. Reduced checks used separate islands.
 
 See the [protocol](Reply.md).
+
+## G003-L · The Quiet Fourth Tick
+
+After the first 6 is lost in 3405, I predict more shared harvests through decision eight when the delivered reply is erased than when it is replaced with 7. Include all eligible islands. The tick-four count and the contributions of action, broadcast and memory are exploratory. G003-K motivated this comparison. Software checks use a separate split.
+
+See the [protocol](Quiet.md).

@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-L · The Quiet Fourth Tick
+
+In [The Reply](artifacts/G003-K/field-note-25.md), the pair often ate sooner when a reply was erased. Which part of the sender’s response explains that difference? [Read the findings and protocol](Quiet.md).
+
+```bash
+python reply_audit.py
+GARDEN_WORKERS=8 bash collect.sh G003-L --stage
+```
+
 ## G003-K · The Reply
 
 In [Return Signal](artifacts/G003-J/field-note-24.md), erasing mark 6 often changed the listener's reply from 3 to 7. Does that switch help the pair eat together? [Read the findings and protocol](Reply.md).
