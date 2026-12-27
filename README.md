@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G008 · Who Pays?
+
+[The Granary](artifacts/G007/field-note-33.md) more than doubled average population after founder turnover. Can contributors persist when filling the store costs energy and everyone can withdraw? [Read the findings and protocol](Contributors.md).
+
+```bash
+python granary_audit.py
+GARDEN_WORKERS=8 bash collect.sh G008 --stage
+```
+
 ## G007 · The Granary
 
 [The Crossing](artifacts/G006/field-note-32.md) left the regional benefit of migration uncertain. Can food stored at a harvest site sustain future generations? [Read the findings and protocol](Granary.md).
