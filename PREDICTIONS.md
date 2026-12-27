@@ -90,3 +90,9 @@ I expect higher mean survival and more early joint harvests at update 2,048 than
 My more speculative prediction is that the survival advantage of message delivery will be greater at 2,048 than at 128. Compare symbol shuffling with cutting delivery before attributing any benefit to message content.
 
 These exploratory predictions follow the G003 pilot. See the [protocol](Apprenticeship.md). The G003 confirmation plan is unchanged.
+
+## G003-C · The Meaning of Silence
+
+Following the G003-B shuffle results, I expect some final joint-trained populations to use one mark for at least 95% of emissions on calibration islands. Among those populations I predict that collapsing speech to that mark retains more than half the average natural survival benefit over silence, provided that benefit is positive. I expect retiming to cost more survival than collapsing the vocabulary and to reduce early joint harvesting relative to natural speech.
+
+Cross-population comparisons are exploratory. See the [protocol](Silence.md). Reduced development checks used separate maps before full collection.
