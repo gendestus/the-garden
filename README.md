@@ -6,6 +6,18 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-E · The First Word
+
+Can one translated mark recover the survival benefit of a full dictionary? Read the [protocol](FirstWord.md) and [predictions](PREDICTIONS.md). Use the G003 environment and the published `artifacts/G003-B/policies.json`. No retraining required.
+
+```sh
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G003-E --stage
+git diff --cached --stat
+```
+
+Repeat to reuse completed jobs. Review the eight outputs under `artifacts/G003-E`, including Field Note 19. Omit `--stage` to leave the index untouched.
+
 ## G003-D · The Rosetta Stone
 
 What changes when a listener hears a different mark? See the [protocol](Rosetta.md) and [predictions](PREDICTIONS.md). Use the G003 environment and published `artifacts/G003-B/policies.json`. No training required.
