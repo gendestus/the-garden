@@ -178,3 +178,9 @@ See the [protocol](Partners.md).
 I predict the survival benefit of delivered versus blocked communication will be larger during a temporary loss of solo food than under the normal food schedule. The primary comparison weights all eight single-population controllers equally and counts remaining life through recovery. Mixed communities and shuffled messages are exploratory. Software checks used separate splits.
 
 See the [protocol](Season.md).
+
+## G005 · After the Founders
+
+With communication intact, I predict lower mean living population in mixed communities than in the matched average of their two single-policy controls over decisions 513–2048. The G004 descriptive survival gap motivated this test. Blocked delivery, coexistence and lineage outcomes are exploratory. Software checks used separate splits.
+
+See the [protocol](Generations.md).
