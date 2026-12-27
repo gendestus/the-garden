@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G007 · The Granary
+
+[The Crossing](artifacts/G006/field-note-32.md) left the regional benefit of migration uncertain. Can food stored at a harvest site sustain future generations? [Read the findings and protocol](Granary.md).
+
+```bash
+python crossing_audit.py
+GARDEN_WORKERS=8 bash collect.sh G007 --stage
+```
+
 ## G006 · The Crossing
 
 [After the Founders](artifacts/G005/field-note-31.md) found few mixed islands still carrying both policies. Can a temporary crossing keep more islands inhabited? [Read the findings and protocol](Crossing.md).

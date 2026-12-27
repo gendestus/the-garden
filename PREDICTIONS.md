@@ -190,3 +190,9 @@ See the [protocol](Generations.md).
 I predict more occupied islands per region at decision 2048 with a single opportunity to relocate two residents after founder turnover. The primary comparison covers all 28 different-policy pairings, including regions where the transfer rule never fires. Donor costs, destination ancestry and same-policy controls are exploratory. Software checks used separate splits.
 
 See the [protocol](Crossing.md).
+
+## G007 · The Granary
+
+I predict higher mean living population over decisions 513–2048 in mixed communities with local surplus storage than with the original discard rule. Removing or relocating reserves at turnover and single-policy outcomes are exploratory. Software checks used separate splits.
+
+See the [protocol](Granary.md).
