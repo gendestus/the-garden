@@ -6,6 +6,20 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## Phase Two · G002 island pilot
+
+See [the pilot design](Island-Pilot.md) and [predictions](PREDICTIONS.md). Use the existing NumPy environment. From the repository root run
+
+```sh
+python -m unittest -v
+bash collect.sh G002 --stage
+git diff --cached --stat
+```
+
+This is the exploratory pilot. Four CPU workers train 20 policies across four seeds and five conditions. Override with e.g. `GARDEN_WORKERS=8 bash collect.sh G002 --stage`. No GPU, earlier artifacts or external services are required. If interrupted, repeat the command. Completed training jobs are cached under runs/G002-cache.
+
+Review all seven files under artifacts/G002 before publishing. Open replay.html locally, choose a population and scrub across ticks to inspect the same starting landscape. The replay is one example. Read the paired results across seeds in summary.json and islands.csv before editing Field Note 10. Omit --stage to keep the index untouched.
+
 ## Start on Debian
 
 Use Python 3.11–3.13 with venv and Git. From the repository root run

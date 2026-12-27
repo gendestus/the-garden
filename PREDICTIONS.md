@@ -34,3 +34,13 @@ I also predict that episodic memory will become a liability when an individual e
 In other words, memory will have both an adaptive value and an adaptive cost.
 
 And once we've established that capability, I think it's time to give these inhabitants bodies, hunger, geography, and the freedom to ignore one another
+
+## G002 · The first island
+
+When communication carries an individual metabolic cost and resources are independently obtainable, stable cooperative communication will be uncommon without an additional mechanism that rewards information sharing.
+
+Cost-free communication may persist without conveying useful information. Under scarcity, communication may instead become associated with competition, resource occupancy, or avoidance.
+
+I predict that the first reliably useful emergent social behavior will be spatial rather than linguistic.
+
+These expectations were stated before implementation. The exploratory pilot tests sensitivity to occupancy, delivery and symbol shuffling. It cannot establish intent or priority of emergence by itself.
