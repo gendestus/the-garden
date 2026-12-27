@@ -1,0 +1,36 @@
+{
+  "calibration": 16,
+  "code": {
+    "apprenticeship_study": "041c8ae3ffaaf4dab6e3d10eab98fa867f4ccea74e0db5934702203ed0dc7c66",
+    "commons": "15134e2a6c2ff0035bafd70a0154a4f3f25b772f67216edf435121691dbe8ee8",
+    "island": "7cd02d80dee3e8e147e97906d18db0570117196c4fd9e498c7b23bc0d518cc47",
+    "island_policy": "77d930e75549e823cd884a9cb26a73c2cc53743fe81a3ef617e8199654103481",
+    "silence": "270067858a26e7f871664d561177aa3681f2317c930dd538f018e6149a3d37d6",
+    "silence_study": "df7ae6b5f7da370581f06a8407085deea5dc74b9f716cfc045c7774cf5a2e5e2"
+  },
+  "count": 32,
+  "numpy": "2.3.5",
+  "python": "3.13.5",
+  "scipy": "1.17.0",
+  "seeds": [
+    3401,
+    3402,
+    3403,
+    3404,
+    3405,
+    3406,
+    3407,
+    3408
+  ],
+  "source": "23081b575da46d2fe71b8ff0fdf9399c516b6ea732cd3ba66be0bf8877fe4416",
+  "split": 91,
+  "updates": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ]
+}
