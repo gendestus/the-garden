@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-M · Who Heard It?
+
+[The Quiet Fourth Tick](artifacts/G003-L/field-note-26.md) traced the early advantage to the sender’s next broadcast. Did it matter who heard it? [Read the findings and protocol](Audience.md).
+
+```bash
+python quiet_audit.py
+GARDEN_WORKERS=8 bash collect.sh G003-M --stage
+```
+
 ## G003-L · The Quiet Fourth Tick
 
 In [The Reply](artifacts/G003-K/field-note-25.md), the pair often ate sooner when a reply was erased. Which part of the sender’s response explains that difference? [Read the findings and protocol](Quiet.md).
