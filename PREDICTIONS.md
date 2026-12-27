@@ -74,3 +74,11 @@ I predict that random walkers will improve survival over solitude on fresh dispe
 I expect removing the directional response to diminish the benefit and reversing it to reduce exploration efficiency relative to intact walkers. If accurate direction matters, matched random rotations should also weaken the advantage.
 
 These predictions follow G002-C. Software checks used separate maps. See the [protocol](Compass.md).
+
+## G003 · The First Commons
+
+I predict that joint-trained inhabitants will complete at least one extra joint harvest per island during the first 63 actions relative to independently trained inhabitants under the same joint rules.
+
+If the primary prediction is supported, I predict that delivering messages will add at least five survival ticks per inhabitant compared with cutting delivery in the joint-trained population.
+
+See [the protocol](Commons.md) for the effect thresholds, fixed test sequence and pilot-based sample plan. These predictions precede the official pilot.
