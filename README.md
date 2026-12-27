@@ -6,6 +6,26 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003 · The First Commons
+
+Can inhabitants learn to harvest together? Read the [protocol](Commons.md) and [predictions](PREDICTIONS.md). Use Python 3.12 or 3.13. The analysis adds SciPy.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+GARDEN_WORKERS=8 bash collect.sh G003-pilot --stage
+git diff --cached --stat
+```
+
+Review and publish the eight pilot files, including Field Note 14 and `plan.json`. If the plan has a numeric count, run confirmation separately in the same environment with the published pilot present.
+
+```sh
+GARDEN_WORKERS=8 bash collect.sh G003 --stage
+git diff --cached --stat
+```
+
+Confirmation produces Field Note 15 and seven supporting files. Both CPU runs default to four workers. Repeat a command to resume interrupted training. Omit `--stage` to leave the index untouched.
+
 ## Phase Two · G002-D · The Accidental Compass
 
 Do wandering ghosts help inhabitants explore? See the [protocol](Compass.md) and [predictions](PREDICTIONS.md). Use the existing NumPy environment and the published `artifacts/G002-B/policies.json`.
