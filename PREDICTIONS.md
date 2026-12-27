@@ -82,3 +82,11 @@ I predict that joint-trained inhabitants will complete at least one extra joint 
 If the primary prediction is supported, I predict that delivering messages will add at least five survival ticks per inhabitant compared with cutting delivery in the joint-trained population.
 
 See [the protocol](Commons.md) for the effect thresholds, fixed test sequence and pilot-based sample plan. These predictions precede the official pilot.
+
+## G003-B · The Long Apprenticeship
+
+I expect higher mean survival and more early joint harvests at update 2,048 than at 128 for the joint-trained policies. I expect an increase in waiting after a failed attempt and a greater approach rate toward waiters with social cues available than with those cues removed.
+
+My more speculative prediction is that the survival advantage of message delivery will be greater at 2,048 than at 128. Compare symbol shuffling with cutting delivery before attributing any benefit to message content.
+
+These exploratory predictions follow the G003 pilot. See the [protocol](Apprenticeship.md). The G003 confirmation plan is unchanged.
