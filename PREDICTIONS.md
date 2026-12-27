@@ -202,3 +202,9 @@ See the [protocol](Granary.md).
 At a cost of two personal energy units per deposit, I predict more living contributor descendants than noncontributor descendants per starting island at decision 2048. Include extinctions and reverse founder assignments on matched maps. Other fees and population outcomes are exploratory. Software checks used separate splits.
 
 See the [protocol](Contributors.md).
+
+## G009 · A Changing Inheritance
+
+At a fee of two with mutation, I predict a positive mean contribution probability minus neutral probability summed across living agents per starting island and divided by 16 at decision 2048. Extinctions count as zero. Average within map over eight controllers before computing the 95% interval. Other outcomes are exploratory. Software checks use separate maps.
+
+See the [protocol](Inheritance.md).
