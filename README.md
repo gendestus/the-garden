@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G005 · After the Founders
+
+[The Lean Season](artifacts/G004/field-note-30.md) exposed a survival gap between mixed and single-policy communities. What survives the founders? [Read the findings and protocol](Generations.md).
+
+```bash
+python season_audit.py
+GARDEN_WORKERS=8 bash collect.sh G005 --stage
+```
+
 ## G004 · The Lean Season
 
 [Read the G003 retrospective](dispatches/G003-Retrospective.md) and [Field Note 29](artifacts/G003-O/field-note-29.md).
