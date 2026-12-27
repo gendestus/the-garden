@@ -56,3 +56,13 @@ I predict that the strongest measurable influence of social behavior will occur 
 Under extreme abundance, information will have little value. Under extreme scarcity, inhabitants will have insufficient time to exploit it.
 
 See [the design](Winter.md) for the planned comparisons and limits of the tested ranges.
+
+## G002-C · The Company We Keep
+
+I expect inhabitants trained in clustered habitats to survive longer with visible, harmless foragers than alone. If the food association matters, they should also outperform those with random walkers and guides visiting empty patches.
+
+I expect dispersed policies to show weaker attraction to visible competitors than clustered policies, possibly withdrawing more when competitors are visible.
+
+I expect empty destinations to hurt relative to solitude in clustered terrain. After equal practice, I expect dry-trained copies to recover more of that gap than copies trained alongside foragers. The fixed training budget may be too short for recovery.
+
+See [the protocol](Company.md). These predictions follow the G002-B observations and precede the full G002-C run. A reduced software check used separate maps.
