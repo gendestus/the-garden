@@ -6,6 +6,14 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G003-H · Which Way?
+
+[Field Note 21](artifacts/G003-G/field-note-21.md) found that partners often ate together after a signal. Does the listener need help choosing a direction, or just a reason to move? [Read the follow-up and protocol](WhichWay.md).
+
+```bash
+GARDEN_WORKERS=8 bash collect.sh G003-H --stage
+```
+
 ## G003-G · The Four-Tick Mystery
 
 Did sender and listener earn their meals together? Read the [protocol](FourTicks.md) and [predictions](PREDICTIONS.md). Use the G003 environment and published `artifacts/G003-B/policies.json`. No retraining required.
