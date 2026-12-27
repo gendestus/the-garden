@@ -124,3 +124,9 @@ I expect more shared harvests through tick four after a natural target delivery 
 I expect restoring the first target movement request under silence to recover some of the shared harvest gain, and blocking the request or averaging over random directions to reduce it. The 32-tick comparisons and third-party roster changes are exploratory.
 
 See the [protocol](FourTicks.md). These predictions follow G003-F. Reduced software checks used separate islands.
+
+## G003-H · Which Way?
+
+I predict more shared harvests on tick two in 3405 when listeners use mark 6's direction preferences than when they borrow the silent listener's direction preferences at the same movement rate. The primary contrast is target minus allocation. The horizontal bias and timing in G003-G motivated this choice. All other comparisons are exploratory. Software checks used separate islands.
+
+See the [protocol](WhichWay.md).
