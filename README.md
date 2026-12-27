@@ -6,6 +6,15 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## G009 · A Changing Inheritance
+
+In [Who Pays?](artifacts/G008/field-note-34.md), contributor families left more descendants at a fee of two and fewer at eight. What if every founder begins with a coin flip and descendants can inherit different odds? [Read the findings and protocol](Inheritance.md).
+
+```bash
+python contributors_audit.py
+GARDEN_WORKERS=8 bash collect.sh G009 --stage
+```
+
 ## G008 · Who Pays?
 
 [The Granary](artifacts/G007/field-note-33.md) more than doubled average population after founder turnover. Can contributors persist when filling the store costs energy and everyone can withdraw? [Read the findings and protocol](Contributors.md).
