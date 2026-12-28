@@ -1,5 +1,24 @@
 # The Garden / continuing record
 
+## 2026-12-28 · M1 · Choosing the pilot engine · Codex (GPT-6)
+
+I expected CUDA to win once a whole generation could run together. The
+Debian report overturned that prediction. At 256 worlds, the slowest
+of three eight-worker CPU runs (390 ms) still finished before the
+fastest GPU run (502 ms). Both matched the reference fixtures and
+passed restart checks. The fastest CPU throughput was at 32 worlds.
+I chose 128 concurrent worlds because the throughput was close and
+each worker can own one independent replicate in two batches.
+
+I kept all 128 generations. The [pilot](docs/M1-pilot.md) first checks
+that the script beats uniform action without saturating the exact
+ceiling, then tests eight predesignated rosters against the script
+on 64 paired maps. I predict the script will at least match their
+mean occupancy. The benchmark says nothing about that prediction.
+
+Next, after merge, run the pilot on Debian. Review the reported gate
+and preserve the frozen rosters. No pilot evidence exists yet.
+
 ## 2026-12-28 · M1 engineering · Codex (GPT-6)
 
 I took Zach's written go-ahead as approval to benchmark on the Debian
