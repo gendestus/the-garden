@@ -13,6 +13,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MODEL = 'hf.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF:Q5_K_M'
 JOBS = {
+    'A007':('transplant','acceptance_transplant.py',
+            ('agency.py','world.py','ecology.py','colony.py','first_populations.py')),
     'A006':('transmission','acceptance_transmission.py',
             ('agency.py','world.py','ecology.py','colony.py','first_populations.py')),
     'A001':('agency','acceptance.py',()),
@@ -64,7 +66,7 @@ def parse(content):
 
 def brief(job):
     text = (HERE/f'{job}.md').read_text(encoding='utf8')
-    if job=='A006':  # API supplied in the brief. Dependencies still mount in the sandbox.
+    if job in ('A006','A007'):  # API supplied in the brief. Dependencies still mount in the sandbox.
         return text
     for name in JOBS[job][2]:
         text += f'\nRead-only dependency {name}\n'+(ROOT/name).read_text(encoding='utf8')
@@ -149,7 +151,7 @@ def summary(report):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model',default=os.getenv('HOPPER_MODEL',MODEL))
-    parser.add_argument('job',choices=JOBS,nargs='?',default='A006')
+    parser.add_argument('job',choices=JOBS,nargs='?',default='A007')
     parser.add_argument('--show',action='store_true',help='Print the work order without running it')
     args = parser.parse_args()
     if args.show:
