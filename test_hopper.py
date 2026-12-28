@@ -7,7 +7,7 @@ from hopper import run
 
 class HopperTests(unittest.TestCase):
     def setUp(self):
-        self.report = {'attempts':[]}
+        self.report = {'job':'A001','attempts':[]}
         self.answer = dict(implementation='pass',tests='pass',notes='note',
                            critique='bias',question='')
 
@@ -54,3 +54,28 @@ class HopperTests(unittest.TestCase):
         for status in ('blocked','failed','runner-error'):
             report['status'] = status
             self.assertNotIn('Checks passed',run.summary(report))
+
+    def test_assignment_isolation(self):
+        self.assertIn('def resolve(',run.brief('A002'))
+        self.assertNotIn('def resolve(',run.brief('A001'))
+        self.assertNotIn('class Contract',run.brief('A002'))
+        for job,module in [('A001','agency'),('A002','world')]:
+            def inspect(cmd,**kwargs):
+                folder = run.Path(cmd[cmd.index('/work')-1])
+                self.assertEqual(cmd[-1],'test_'+module)
+                self.assertEqual((folder/(module+'.py')).read_text(),'pass')
+                expected = run.HERE/run.JOBS[job][1]
+                self.assertEqual((folder/'acceptance.py').read_bytes(),expected.read_bytes())
+                if job=='A002':
+                    self.assertEqual((folder/'agency.py').read_bytes(),(run.ROOT/'agency.py').read_bytes())
+                kwargs['stdout'].write(b'Hopper checks complete')
+                return run.subprocess.CompletedProcess(cmd,0)
+            with patch.object(run.subprocess,'run',side_effect=inspect):
+                self.assertTrue(run.check(self.answer,job=job)[0])
+
+    def test_world_request(self):
+        self.report['job'] = 'A002'
+        with patch.object(run,'ask',return_value=(json.dumps(self.answer),{})) as ask, patch.object(run,'check',return_value=(True,'ok')) as check:
+            self.assertEqual(run.work('fixture',run.brief('A002'),self.report,lambda:None),'review')
+            self.assertIn('A World That Remembers',ask.call_args.args[1])
+            check.assert_called_once_with(self.answer,job='A002')
