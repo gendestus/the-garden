@@ -12,7 +12,11 @@ from urllib.request import Request, ProxyHandler, HTTPRedirectHandler, build_ope
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MODEL = 'hf.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF:Q5_K_M'
-JOBS = {'A001':('agency','acceptance.py'), 'A002':('world','acceptance_world.py')}
+JOBS = {
+    'A001':('agency','acceptance.py',()),
+    'A002':('world','acceptance_world.py',('agency.py',)),
+    'A003':('ecology','acceptance_ecology.py',('agency.py','world.py')),
+}
 ROLE = """You are Hopper, The Garden's local engineer and independent critic.
 Implement only the attached brief. Return one JSON object. Put complete Python
 source in implementation and tests, no fences. Summarize your choices in
@@ -55,21 +59,21 @@ def parse(content):
 
 def brief(job):
     text = (HERE/f'{job}.md').read_text(encoding='utf8')
-    if job=='A002':
-        text += '\nRead-only dependency agency.py\n'+(ROOT/'agency.py').read_text(encoding='utf8')
+    for name in JOBS[job][2]:
+        text += f'\nRead-only dependency {name}\n'+(ROOT/name).read_text(encoding='utf8')
     return text
 
 
 def check(answer,probe=False,job='A001'):
-    module,contract = JOBS[job]
+    module,contract,dependencies = JOBS[job]
     with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryFile() as log:
         folder = Path(tmp)
         for name,key in [(module+'.py','implementation'),('test_'+module+'.py','tests')]:
             (folder/name).write_text(answer[key],encoding='utf8')
         shutil.copyfile(HERE/'check.py',folder/'check.py')
         shutil.copyfile(HERE/contract,folder/'acceptance.py')
-        if job=='A002':
-            shutil.copyfile(ROOT/'agency.py',folder/'agency.py')
+        for name in dependencies:
+            shutil.copyfile(ROOT/name,folder/name)
         cmd = ['prlimit','--cpu=8','--as=536870912','--fsize=65536','--nproc=64',
                '--','bwrap','--unshare-all','--die-with-parent','--new-session',
                '--clearenv','--ro-bind','/usr','/usr','--symlink','usr/lib','/lib',
@@ -114,7 +118,8 @@ def work(model,brief,report,save):
         save()
         if ok:
             return 'review'
-        previous = (answer['implementation']+'\n'+answer['tests']).encode()[:9500].decode(errors='ignore')
+        budget = min(9500,max(0,16000-len(brief.encode())))
+        previous = (answer['implementation']+'\n'+answer['tests']).encode()[:budget].decode(errors='ignore')
         feedback = 'Repair and return complete files. Prior draft and test output:\n'+previous+'\n'+log.encode()[-3000:].decode(errors='ignore')
     return 'failed'
 
@@ -137,7 +142,7 @@ def summary(report):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model',default=os.getenv('HOPPER_MODEL',MODEL))
-    parser.add_argument('job',choices=JOBS,nargs='?',default='A002')
+    parser.add_argument('job',choices=JOBS,nargs='?',default='A003')
     parser.add_argument('--show',action='store_true',help='Print the work order without running it')
     args = parser.parse_args()
     if args.show:
@@ -145,8 +150,8 @@ def main():
         return
     start = time.monotonic()
     base = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    if subprocess.check_output(['git','status','--porcelain','--','hopper','agency.py'],cwd=ROOT):
-        raise SystemExit('Commit or restore changes in hopper/ or agency.py before recording a run.')
+    if subprocess.check_output(['git','status','--porcelain','--','hopper',*JOBS[args.job][2]],cwd=ROOT):
+        raise SystemExit('Commit or restore changes in hopper/ or the job dependencies before recording a run.')
     dest = ROOT/'runs'/'hopper'
     dest.mkdir(parents=True,exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix=args.job.lower()+'-',dir=dest))
