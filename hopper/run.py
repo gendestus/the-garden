@@ -108,6 +108,21 @@ def work(model,brief,report,save):
     return 'failed'
 
 
+def summary(report):
+    status = report['status']
+    count = len(report['attempts'])
+    if status=='review':
+        message = f'Checks passed on attempt {count}. Ready for independent review.'
+        if count>1:
+            message += ' Earlier attempts are history. No rerun needed.'
+    else:
+        message = {'blocked':'Hopper has a question. See the last attempt.',
+                   'failed':'Attempts exhausted. Inspect the last error or test log.',
+                   'runner-error':'Local runner error. Check the console before retrying.'
+                   }.get(status,'Incomplete run.')
+    return f"{report['job']} [{status}] {message}"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model',default=os.getenv('HOPPER_MODEL',MODEL))
@@ -124,7 +139,7 @@ def main():
     def save():
         report['seconds'] = round(time.monotonic()-start,2)
         tmp = folder/'report.tmp'
-        tmp.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+        tmp.write_text(json.dumps({'status':report['status'],**report},indent=2)+'\n',encoding='utf8')
         tmp.replace(folder/'report.json')
 
     print('Local report',(folder/'report.json').relative_to(ROOT),flush=True)
@@ -140,7 +155,7 @@ def main():
         print('Local error:',str(error)[:500])
     finally:
         save()
-    print('A001',report['status'])
+    print(summary(report))
     if report['status']!='review':
         raise SystemExit(1)
 
