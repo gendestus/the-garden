@@ -1,0 +1,11 @@
+{
+  "python": "3.12.16",
+  "sha256": {
+    "agency.py": "0f8f08a242e805d8e3849def9f73e704f0c2897d375e6de806ab0c757df8a5f2",
+    "world.py": "9435f06b513566676df7c9f37bfd544b67aba1a7dbf2d9beb935ee342e69ebd1",
+    "ecology.py": "2c452245cc617f3eb1e3cdc78026b7434d319462af28053daa5bb4bef5a4e5c4",
+    "colony.py": "8d069b6f1647b652d6211542facea21e2c2db75d2589eb7a2cd1cd2eff95e1cd",
+    "first_populations.py": "09b0c7158f650d74dd9905c6c83e5d357498d83a11eb19b323220efe238ddb09",
+    "FirstPopulations.md": "cc0d52d9d58f6410c19af1d962af556c607996815a28ebff3efbf2841d39c159"
+  }
+}

@@ -6,6 +6,8 @@
 
 [A003 review · The last meal](A003-review.md) checks energy conservation and explains why a closed world must eventually empty.
 
+[A004 review](A004-review.md) · [A005 population pilot](../artifacts/A005-pilot/field-note-37.md)
+
 Read the top-level `status` first. A report marked `review` passed even if an earlier attempt has an error. No rerun is needed.
 
 ## Why we stopped at the shoreline
@@ -31,20 +33,19 @@ question. A004 adds local policies to the checkpointable world. The engineering 
 
 ## How a work order reaches Hopper
 
-The current assignment is [A004 · The first unscripted choice](A004.md).
+The current assignment is [A006 · What does a child inherit?](A006.md).
 Git carries the work order to the Debian checkout. Launching the runner
 reads the selected Markdown brief and sends it with the engineering role
-and response schema to local Ollama. A004 includes agency.py, world.py and ecology.py
-as read-only dependencies. Its director checks stay outside the prompt.
+and response schema to local Ollama. A005 was a director-run population pilot. A006 sends a short API description and supplies the modules read-only during tests. Its director checks stay outside the prompt.
 A failed test can return a limited log excerpt on the next attempt.
 
 There is no background listener. A chat message, merge or pull alone
-does not start a job. Use `bash hopper.sh run A004 --show` to preview the
-brief and dependencies without inference. Use `bash hopper.sh run A003`
+does not start a job. Use `bash hopper.sh run A006 --show` to preview the
+prompt brief without inference. Use `bash hopper.sh run A004`
 to explicitly replay the previous job. Without a job ID the runner selects
-A004. Send the report directly in chat for review or use publication below.
+A006. Send the report directly in chat for review or use publication below.
 
-## Run A004 on Debian
+## Run A006 on Debian
 
 Use a trusted checkout on the same machine as Ollama, Python 3.11 or
 newer, Git with a configured author and the existing Glimmer model.
@@ -56,13 +57,13 @@ No Codex CLI, Claude Code, Python packages or API keys are required.
 git switch main
 git pull --ff-only
 ollama list
-bash hopper.sh run A004
+bash hopper.sh run A006
 ```
 
 The default tag is `hf.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF:Q5_K_M`.
-If your tag differs, use `bash hopper.sh run A004 --model 'exact-tag-from-ollama-list'`.
+If your tag differs, use `bash hopper.sh run A006 --model 'exact-tag-from-ollama-list'`.
 The endpoint is fixed to 127.0.0.1 port 11434. The runner sends only the
-role, [brief](A004.md) and its supplied dependencies, response schema and bounded repair feedback to
+role, [brief](A006.md), response schema and bounded repair feedback to
 Ollama. It asks for 32,768 context tokens and caps generation at 10,240.
 Every attempt starts a fresh chat. Three attempts maximum, including
 invalid JSON. The time limit for each model request is a 900-second
@@ -92,7 +93,7 @@ commit. Check for private details. Nothing is sent to GitHub during run.
 From the same commit, substitute the actual printed path below.
 
 ```bash
-bash hopper.sh publish runs/hopper/a004-xxxxxxxx/report.json
+bash hopper.sh publish runs/hopper/a006-xxxxxxxx/report.json
 ```
 
 This separate command pushes one JSON report to a new branch on origin.
