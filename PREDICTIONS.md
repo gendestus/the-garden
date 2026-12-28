@@ -219,4 +219,13 @@ See the [protocol](LastHarvest.md).
 
 I retire the [G003 pilot plan](artifacts/G003-pilot/plan.json) for 24 fresh confirmation pairs. The [eight-pair pilot](artifacts/G003-pilot/field-note-14.md) estimated +0.9773 survival ticks from delivery with a 95% interval of −8.112 to +10.07. This leaves the message effect unresolved. Neither the harvesting nor the messaging prediction received the planned confirmation. G003-B through O were exploratory. No confirmation will run unless Zach explicitly reopens it.
 
-The [M1 proposal](docs/M1.md) awaits written approval. It is not a preregistration. No new prediction or study is active.
+## M1 · Viability pilot
+
+My [CUDA prediction](docs/M1-benchmark.md) failed. At 256 worlds the CPU
+pool took 381.50 ms versus 502.69 ms for CUDA.
+
+Before the [pilot](docs/M1-pilot.md), I predict that evolved mean occupancy
+will be at or below the scripted baseline and the joint gate will fail.
+Report both the paired difference and the count inhabited at tick 2,048.
+Only ≥58/64 inhabited and a strictly positive paired difference advance
+to a separately preregistered confirmation.
