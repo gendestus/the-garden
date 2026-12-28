@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "scipy": "1.17.0",
+  "sha256": {
+    "hopper/A006.md": "7ac883e5a6c8b6b81cba9bf8e67f61d10443af4e713e9c567a633cde79aa3fef",
+    "agency.py": "0f8f08a242e805d8e3849def9f73e704f0c2897d375e6de806ab0c757df8a5f2",
+    "world.py": "9435f06b513566676df7c9f37bfd544b67aba1a7dbf2d9beb935ee342e69ebd1",
+    "ecology.py": "2c452245cc617f3eb1e3cdc78026b7434d319462af28053daa5bb4bef5a4e5c4",
+    "colony.py": "8d069b6f1647b652d6211542facea21e2c2db75d2589eb7a2cd1cd2eff95e1cd",
+    "first_populations.py": "09b0c7158f650d74dd9905c6c83e5d357498d83a11eb19b323220efe238ddb09",
+    "transmission.py": "50ea30df5cdf908e5b0e7bebf47f294d31fc63a4d9b7aef745408f4c163464a7",
+    "transmission_study.py": "d2e7668f68885ceb8ecd58e1b79785a668ac0bbf7a7c5f0454d7b525026e68a4"
+  }
+}
