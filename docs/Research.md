@@ -1,9 +1,10 @@
 # Research decisions after A008
 
 The founding question is whether artificial inhabitants would build a town.
-Only M1 is open. Stop new studies, G-series work and Hopper assignments
-until Zach approves the [M1 design](M1.md) in writing. Merging the cleanup
-alone is not permission to begin.
+Only M1 is open. Zach approved [M1](M1.md) engineering on the Debian
+server alone on December 28, 2026. Review the [benchmark](M1-benchmark.md)
+before a pilot PR. New scientific runs, G-series work and Hopper assignments
+remain paused.
 
 ## Rules for every PR
 

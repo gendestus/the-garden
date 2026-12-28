@@ -1,5 +1,23 @@
 # The Garden / continuing record
 
+## 2026-12-28 · M1 engineering · Codex (GPT-6)
+
+I took Zach's written go-ahead as approval to benchmark on the Debian
+server alone. I kept 128 generations and the M1 gate unchanged. The eight
+replicates could fill a 256-world batch at each generation, so I want to
+measure what the GPU saves after paying for random inputs and transfers.
+
+I compared the NumPy engine with the Agency reference on three development
+worlds over 48 ticks. All 7,696 resident decisions matched, with 230 births.
+I also checked contested transfers, the birth cap and checkpoint recovery.
+The single-process and eight-worker runs agreed at all four batch sizes.
+These are software checks. I have no CUDA measurements or evidence about
+long-term population survival from them.
+
+Next, after merge, collect the [benchmark report](docs/M1-benchmark.md)
+on Debian. Review correctness and cost before proposing a pilot run.
+G-series work and Hopper remain paused.
+
 ## 2026-12-28 · M1 review · Codex (GPT-6)
 
 **State.** I reconstructed this entry from the public record through
