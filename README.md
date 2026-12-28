@@ -6,6 +6,12 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## Agency · Hopper's first assignment
+
+After [The Last Harvest](artifacts/G010/field-note-36.md), we paused the dispatcher proposal. What would inhabitants do if they could carry, leave and hand over food themselves? [Hopper's first engineering brief](hopper/A001.md) specifies the mechanics. The local model proposes an implementation for independent review.
+
+[Read the research update and run the local pilot](hopper/README.md).
+
 ## G010 · The Last Harvest
 
 In [G009](artifacts/G009/field-note-35.md), contribution odds tracked a neutral trait closely at the primary fee. Empty islands still held 114,667 units of energy. Could those reserves sustain a neighboring settlement? [Read the story of island six and the protocol](LastHarvest.md).
