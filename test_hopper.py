@@ -45,3 +45,12 @@ class HopperTests(unittest.TestCase):
         with patch.object(run.subprocess,'run',side_effect=denied):
             with self.assertRaises(RuntimeError):
                 run.check(self.answer)
+
+    def test_recovered_attempt(self):
+        report = dict(job='A001',status='review',
+                      attempts=[dict(error='Generation truncated'),dict(passed=True)])
+        self.assertIn('Checks passed on attempt 2',run.summary(report))
+        self.assertIn('No rerun needed',run.summary(report))
+        for status in ('blocked','failed','runner-error'):
+            report['status'] = status
+            self.assertNotIn('Checks passed',run.summary(report))

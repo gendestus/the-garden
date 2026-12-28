@@ -1,5 +1,9 @@
 # Hopper · The Garden's local engineering pilot
 
+[A001 review · The first handoff](A001-review.md) records the accepted implementation and the priority bias Hopper identified.
+
+Read the top-level `status` first. A report marked `review` passed even if an earlier attempt has an error. No rerun is needed.
+
 ## Why we stopped at the shoreline
 
 In G010 we moved 258,063 units of energy between islands. Of 1,536
