@@ -7,8 +7,8 @@ case "${1:-run}" in
     exec python3 -I hopper/run.py "$@"
     ;;
   publish)
-    [[ $# == 2 && $2 =~ ^runs/hopper/a00[123]-[a-z0-9_]+/report\.json$ ]] || {
-      echo 'Usage: bash hopper.sh publish runs/hopper/a003-xxxxxxxx/report.json' >&2
+    [[ $# == 2 && $2 =~ ^runs/hopper/a00[1234]-[a-z0-9_]+/report\.json$ ]] || {
+      echo 'Usage: bash hopper.sh publish runs/hopper/a004-xxxxxxxx/report.json' >&2
       exit 2
     }
     report=$2
