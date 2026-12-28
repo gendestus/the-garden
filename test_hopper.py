@@ -59,17 +59,15 @@ class HopperTests(unittest.TestCase):
         self.assertIn('def resolve(',run.brief('A002'))
         self.assertNotIn('def resolve(',run.brief('A001'))
         self.assertNotIn('class Contract',run.brief('A002'))
-        for job,module in [('A001','agency'),('A002','world'),('A003','ecology')]:
+        for job,module in [('A001','agency'),('A002','world'),('A003','ecology'),('A004','colony')]:
             def inspect(cmd,**kwargs):
                 folder = run.Path(cmd[cmd.index('/work')-1])
                 self.assertEqual(cmd[-1],'test_'+module)
                 self.assertEqual((folder/(module+'.py')).read_text(),'pass')
                 expected = run.HERE/run.JOBS[job][1]
                 self.assertEqual((folder/'acceptance.py').read_bytes(),expected.read_bytes())
-                if job in ('A002','A003'):
-                    self.assertEqual((folder/'agency.py').read_bytes(),(run.ROOT/'agency.py').read_bytes())
-                if job=='A003':
-                    self.assertEqual((folder/'world.py').read_bytes(),(run.ROOT/'world.py').read_bytes())
+                for name in run.JOBS[job][2]:
+                    self.assertEqual((folder/name).read_bytes(),(run.ROOT/name).read_bytes())
                 kwargs['stdout'].write(b'Hopper checks complete')
                 return run.subprocess.CompletedProcess(cmd,0)
             with patch.object(run.subprocess,'run',side_effect=inspect):
@@ -82,11 +80,15 @@ class HopperTests(unittest.TestCase):
             self.assertIn('A World That Remembers',ask.call_args.args[1])
             check.assert_called_once_with(self.answer,job='A002')
 
-    def test_ecology_repair_fits(self):
-        self.report['job'] = 'A003'
+    def test_repair_fits(self):
+        for job in ('A003','A004'):
+            self.check_repair(job)
+
+    def check_repair(self,job):
+        self.report = {'job':job,'attempts':[]}
         draft = dict(self.answer,implementation='x'*14000)
         with patch.object(run,'ask',return_value=(json.dumps(draft),{})) as ask, patch.object(run,'check',side_effect=[(False,'z'*3000),(True,'ok')]):
-            self.assertEqual(run.work('fixture',run.brief('A003'),self.report,lambda:None),'review')
+            self.assertEqual(run.work('fixture',run.brief(job),self.report,lambda:None),'review')
             _,brief,feedback = ask.call_args.args
             self.assertIn('class World:',brief)
             self.assertIn('def resolve(',brief)
