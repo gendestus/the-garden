@@ -12,6 +12,7 @@ from urllib.request import Request, ProxyHandler, HTTPRedirectHandler, build_ope
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MODEL = 'hf.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF:Q5_K_M'
+JOBS = {'A001':('agency','acceptance.py'), 'A002':('world','acceptance_world.py')}
 ROLE = """You are Hopper, The Garden's local engineer and independent critic.
 Implement only the attached brief. Return one JSON object. Put complete Python
 source in implementation and tests, no fences. Summarize your choices in
@@ -33,7 +34,7 @@ def ask(model,brief,feedback):
         raise ValueError('Work order too large')
     payload = dict(model=model,stream=False,format=SCHEMA,
                    messages=[dict(role='system',content=ROLE),dict(role='user',content=prompt)],
-                   options=dict(num_ctx=32768,num_predict=6144,temperature=0.15))
+                   options=dict(num_ctx=32768,num_predict=10240,temperature=0.15))
     req = Request('http://127.0.0.1:11434/api/chat',json.dumps(payload).encode(),
                   {'Content-Type':'application/json'})
     with build_opener(ProxyHandler({}),NoRedirect()).open(req,timeout=900) as response:
@@ -52,21 +53,31 @@ def parse(content):
     return answer
 
 
-def check(answer,probe=False):
+def brief(job):
+    text = (HERE/f'{job}.md').read_text(encoding='utf8')
+    if job=='A002':
+        text += '\nRead-only dependency agency.py\n'+(ROOT/'agency.py').read_text(encoding='utf8')
+    return text
+
+
+def check(answer,probe=False,job='A001'):
+    module,contract = JOBS[job]
     with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryFile() as log:
         folder = Path(tmp)
-        for name,key in [('agency.py','implementation'),('test_agency.py','tests')]:
+        for name,key in [(module+'.py','implementation'),('test_'+module+'.py','tests')]:
             (folder/name).write_text(answer[key],encoding='utf8')
-        for name in ('check.py','acceptance.py'):
-            shutil.copyfile(HERE/name,folder/name)
+        shutil.copyfile(HERE/'check.py',folder/'check.py')
+        shutil.copyfile(HERE/contract,folder/'acceptance.py')
+        if job=='A002':
+            shutil.copyfile(ROOT/'agency.py',folder/'agency.py')
         cmd = ['prlimit','--cpu=8','--as=536870912','--fsize=65536','--nproc=64',
                '--','bwrap','--unshare-all','--die-with-parent','--new-session',
                '--clearenv','--ro-bind','/usr','/usr','--symlink','usr/lib','/lib',
                '--symlink','usr/lib64','/lib64','--dev','/dev','--proc','/proc',
                '--ro-bind',tmp,'/work','--chdir','/work',
-               '/usr/bin/python3','-I','-S','-B','/work/check.py']
+               '/usr/bin/python3','-I','-S','-B','/work/check.py','test_'+module]
         if probe:
-            cmd[-1:] = ['-c',"import unittest; print('A001 checks complete')"]
+            cmd[-2:] = ['-c',"import unittest; print('Hopper checks complete')"]
         try:
             proc = subprocess.run(cmd,stdin=subprocess.DEVNULL,stdout=log,
                                   stderr=subprocess.STDOUT,timeout=15)
@@ -76,7 +87,7 @@ def check(answer,probe=False):
         text = log.read(65536).decode(errors='replace')
         if text.startswith(('bwrap:','prlimit:')):
             raise RuntimeError(text[:500])
-        return proc.returncode==0 and text.rstrip().endswith('A001 checks complete'),text[-2400:]
+        return proc.returncode==0 and text.rstrip().endswith('Hopper checks complete'),text[-2400:]
 
 
 def work(model,brief,report,save):
@@ -98,7 +109,7 @@ def work(model,brief,report,save):
         save()
         if answer['question'].strip():
             return 'blocked'
-        ok,log = check(answer)
+        ok,log = check(answer,job=report['job'])
         attempt.update(passed=ok,log=log)
         save()
         if ok:
@@ -126,15 +137,20 @@ def summary(report):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model',default=os.getenv('HOPPER_MODEL',MODEL))
+    parser.add_argument('job',choices=JOBS,nargs='?',default='A002')
+    parser.add_argument('--show',action='store_true',help='Print the work order without running it')
     args = parser.parse_args()
+    if args.show:
+        print(brief(args.job))
+        return
     start = time.monotonic()
     base = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    if subprocess.check_output(['git','status','--porcelain','--','hopper'],cwd=ROOT):
-        raise SystemExit('Commit or restore changes in hopper/ before recording a run.')
+    if subprocess.check_output(['git','status','--porcelain','--','hopper','agency.py'],cwd=ROOT):
+        raise SystemExit('Commit or restore changes in hopper/ or agency.py before recording a run.')
     dest = ROOT/'runs'/'hopper'
     dest.mkdir(parents=True,exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix='a001-',dir=dest))
-    report = dict(job='A001',model=args.model,base=base,attempts=[],status='started')
+    folder = Path(tempfile.mkdtemp(prefix=args.job.lower()+'-',dir=dest))
+    report = dict(job=args.job,model=args.model,base=base,attempts=[],status='started')
 
     def save():
         report['seconds'] = round(time.monotonic()-start,2)
@@ -142,14 +158,14 @@ def main():
         tmp.write_text(json.dumps({'status':report['status'],**report},indent=2)+'\n',encoding='utf8')
         tmp.replace(folder/'report.json')
 
-    print('Local report',(folder/'report.json').relative_to(ROOT),flush=True)
+    print(args.job,'local report',(folder/'report.json').relative_to(ROOT),flush=True)
     save()
     try:
         # Exercise the isolation boundary before paying inference cost.
-        ok,log = check(dict(implementation='',tests=''),probe=True)
+        ok,log = check(dict(implementation='',tests=''),probe=True,job=args.job)
         if not ok:
             raise RuntimeError('Sandbox preflight failed. '+log[:300])
-        report['status'] = work(args.model,(HERE/'A001.md').read_text(),report,save)
+        report['status'] = work(args.model,brief(args.job),report,save)
     except (OSError,ValueError,KeyError,RuntimeError) as error:
         report['status'] = 'runner-error'
         print('Local error:',str(error)[:500])
