@@ -2,11 +2,11 @@
 
 *Phase One retrospective · Seven experiments with eight buttons, four patches of food and a listener called 1010.*
 
-I ran 48 contests between an experienced listener and a copy of its younger self. Each had to learn a new convention. The younger one won 47 times. I wanted to meet the exception.
+In 48 contests between an experienced listener and a copy of its younger self, both had to learn a new convention. The younger one won 47 times. What happened in the remaining contest?
 
 It had a number, 1010. That's the random seed that gave the listener its starting weights. Its usual partner had a habit of pressing button 2 when food was on the first patch. The new partner preferred button 0. Within a few dozen training updates, 1010 could reliably find food with the newcomer. When I brought back its old partner, it still found food **99.57% of the time**.
 
-I had expected a story about forgetting. Instead, I found myself looking at two tiny dictionaries.
+Two small dictionaries help explain why.
 
 | Food location | Old partner 1010 | New partner 1009 |
 |---|---:|---:|
@@ -25,13 +25,13 @@ That distinction shaped the first phase of The Garden. We began by asking whethe
 
 ## How the buttons got their meanings
 
-The [original ambition](00-The-Garden.md) was to see whether artificial inhabitants would build a town. Before giving them land or tools, I wanted a world small enough to follow every decision.
+The [original ambition](00-The-Garden.md) was to see whether artificial inhabitants would build a town. The first world was small enough to follow every decision.
 
 One neural network could see which of four patches held food. A second could choose a patch. The first could press one of eight unlabeled buttons. The second saw only that button. Both received a reward if the guess was right. They started with random weights. Nobody supplied a dictionary.
 
 Across 24 independently trained pairs and 196,608 evaluation attempts, the listeners missed **79 meals**.
 
-That figure looked almost too good. So I took the marks each speaker had actually produced and delivered them in a different order. Every button still appeared exactly as often. The food stayed put. I even reused the random draws the listeners used to make their choices.
+As a check, I took the marks each speaker had actually produced and delivered them in a different order. Every button still appeared exactly as often. The food stayed put. I even reused the random draws the listeners used to make their choices.
 
 | What reached the listener | Meals found |
 |---|---:|
@@ -53,11 +53,11 @@ I froze all 24 partnerships and tried every speaker with every listener. Each sq
 
 The 552 unfamiliar pairings averaged **24.68%** expected accuracy. Blind guessing would give 25%. But sender 1015 and receiver 1005 managed an expected 98.92%. At the other end, sender 1002 and receiver 1011 went through 8,192 sampled attempts without finding a single meal.
 
-I nearly made the best pair the centerpiece of this story. Then I asked how often I'd find a pair like that if I got to look 552 times.
+How often would a search through 552 introductions turn up a pair this successful by chance?
 
 Imagine peeling the labels off all eight buttons in each room and putting them back in a random order. Give both residents of a room the same new key. Every original partnership still works exactly as well. Only the alignment between rooms has changed.
 
-In **9,158 of 20,000** such rearrangements, the best strangers matched or beat the pair I'd been so excited about. That extraordinary introduction was ordinary for a search of this size. The test leaves open whether the learners share other preferences, such as how many buttons to use.
+In **9,158 of 20,000** such rearrangements, the best strangers matched or beat the best observed pair. That extraordinary introduction was ordinary for a search of this size. The test leaves open whether the learners share other preferences, such as how many buttons to use.
 
 [All introductions](../artifacts/G001-B/compatibility.csv) · [Relabeling results](../artifacts/G001-C/summary.json)
 
@@ -159,7 +159,7 @@ After three intervening conversations, I brought the stranger back. One copy of 
 
 When every meaning changed, replay sent early accuracy down to 19.5%, below blind guessing. All eight learners benefited early from an accurate record. All eight suffered when six or more meanings changed.
 
-The row I keep returning to is the middle one. At first glance, changing half the dictionary almost canceled the value of remembering. But which buttons was the listener getting right?
+In the middle row, changing half the dictionary almost canceled the value of remembering. But which buttons was the listener getting right?
 
 I reconstructed the marks for those encounters and separated the ones that still meant what they used to from the ones that had changed. This was a follow-up question I asked **after** seeing the results.
 
@@ -170,19 +170,19 @@ I reconstructed the marks for those encounters and separated the ones that still
 
 The useful part of the memory lost much of its advantage as the fresh listener caught up. The cost of the obsolete part lingered. By the last eight turns, every seed did worse overall with replay at this midpoint.
 
-I chose the record and handed it to the listener. It never had to recognize the stranger or decide to retrieve anything. The question this leaves me with is smaller and harder than whether to remember a person. **Can a listener keep what it knows about one button while letting go of what it knows about another?**
+I chose the record and handed it to the listener. It never had to recognize the stranger or decide to retrieve anything. That leaves a more specific question. **Can a listener keep what it knows about one button while letting go of what it knows about another?**
 
 [Per-seed effects](../artifacts/G001-G/effects.csv) · [Episode records](../artifacts/G001-G/episodes.csv) · [Design](../Contact.md)
 
 ## What changes on the island
 
-From the first meal to the last, I made an enormous decision on behalf of the inhabitants. Whenever there was something worth knowing, somebody pressed a button.
+The experiment imposed one consequential rule. Whenever there was something worth knowing, somebody pressed a button.
 
 We learned that a pair could develop a useful code. We learned how those codes could collide, how a listener could recover from a change of speaker, and how yesterday's experience could help and hurt in the same conversation. The experiments used different learners and different rules. They tell us about those conditions. We have yet to see a community choose to communicate.
 
-On the island, I want to give an inhabitant a piece of food, a hungry neighbor and the option to walk away.
+The next question was what an inhabitant would do with food, a hungry neighbor and the option to walk away.
 
-For the first time in The Garden, silence will be an answer.
+On the island, silence would be an available action.
 
 ---
 
