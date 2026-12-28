@@ -6,13 +6,24 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## Agency · Does sustained training transfer?
+
+[Field Note 39](artifacts/A007/field-note-39.md) compares three families
+on 256 fresh maps. The selected founders already had a large advantage.
+[A008](Evolution.md) starts from scratch and measures held-out performance
+at five checkpoints through 128 generations. This step runs directly on CPU.
+
+```bash
+GARDEN_WORKERS=8 bash collect.sh A008 --stage
+```
+
 ## Agency · The last founder
 
 Two versions of world 6206 reached tick 256. One had a single founder
 left. The other had three generations of descendants. [Field Note 38](artifacts/A006/field-note-38.md)
 explores why their scores were identical and what happened across 256 paired starts.
 
-[Hopper's next assignment](hopper/A007.md) · [Local runner](hopper/README.md)
+[A007 protocol](hopper/A007.md) · [Local runner](hopper/README.md)
 
 ## Agency · The first populations
 

@@ -35,7 +35,7 @@ question. A004 adds local policies to the checkpointable world. The engineering 
 
 ## How a work order reaches Hopper
 
-The current assignment is [A007 · A common garden](A007.md).
+[A007 · A common garden](A007.md) is complete. [Read the result](../artifacts/A007/field-note-39.md). The next step is the [A008 CPU training run](../Evolution.md). Running Hopper again would repeat A007.
 Git carries the work order to the Debian checkout. Launching the runner
 reads the selected Markdown brief and sends it with the engineering role
 and response schema to local Ollama. A005 was a director-run population pilot. A007 sends a short API description and supplies the modules read-only during tests. Its director checks stay outside the prompt.
