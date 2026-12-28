@@ -89,7 +89,7 @@ I expect higher mean survival and more early joint harvests at update 2,048 than
 
 My more speculative prediction is that the survival advantage of message delivery will be greater at 2,048 than at 128. Compare symbol shuffling with cutting delivery before attributing any benefit to message content.
 
-These exploratory predictions follow the G003 pilot. See the [protocol](Apprenticeship.md). The G003 confirmation plan is unchanged.
+These exploratory predictions follow the G003 pilot. See the [protocol](Apprenticeship.md). The G003 confirmation plan was unchanged at that time. See the subsequent retirement decision below.
 
 ## G003-C · The Meaning of Silence
 
@@ -214,3 +214,9 @@ See the [protocol](Inheritance.md).
 I predict that transferring abandoned reserves increases inhabited islands per four-island region at decision 2,048. Include empty regions and average the paired relay minus local difference over controllers within region before computing the 95% interval. Other measures are exploratory. Software checks use separate maps.
 
 See the [protocol](LastHarvest.md).
+
+## 2026-12-28 · M1 record correction
+
+I retire the [G003 pilot plan](artifacts/G003-pilot/plan.json) for 24 fresh confirmation pairs. The [eight-pair pilot](artifacts/G003-pilot/field-note-14.md) estimated +0.9773 survival ticks from delivery with a 95% interval of −8.112 to +10.07. This leaves the message effect unresolved. Neither the harvesting nor the messaging prediction received the planned confirmation. G003-B through O were exploratory. No confirmation will run unless Zach explicitly reopens it.
+
+The [M1 proposal](docs/M1.md) awaits written approval. It is not a preregistration. No new prediction or study is active.
