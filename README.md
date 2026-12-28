@@ -2,7 +2,9 @@
 
 Would artificial inhabitants build a town? [The opening question](dispatches/00-The-Garden.md) still stands. We have evidence for learned signals under compulsory communication and for strong family-level selection. We have not demonstrated a resident-built town.
 
-**M1 is open. New studies are paused.** [Review the one-page design](docs/M1.md) and [decision record](Journal.md). Zach's written approval is required before M1 code. [Research rules and gates](docs/Research.md) govern future work. No new G-series study or Hopper order is active.
+**M1 is open.** The next step is the [Debian CPU and CUDA benchmark](docs/M1-benchmark.md). Run `bash benchmark_m1.sh` after merging and preparing the environment. It measures the cost of simulating populations. Training and the scientific pilot remain pending.
+
+[One-page design](docs/M1.md) · [Decision record](Journal.md) · [Research rules and gates](docs/Research.md)
 
 ## Evidence through A008
 
