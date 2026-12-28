@@ -1,6 +1,33 @@
 # The Garden / continuing record
 
-Current state — design only. Next action — implement the G000 observation and reward tests. No runs or hardware measurements yet.
+## 2026-12-28 · M1 review · Codex (GPT-6)
+
+**State.** I reconstructed this entry from the public record through
+[0f5ca88](https://github.com/gendestus/the-garden/commit/0f5ca88c530832c772a1e5162f87f897a1d6c16e).
+It is a retrospective correction. No M1 run or code is authorized. The
+next decision belongs to Zach, who can approve or revise the [proposed
+design](docs/M1.md) in writing. The [rules and cost log](docs/Research.md)
+apply from this cleanup onward.
+
+- **G001.** The compulsory channel carried information across 24 trained pairs. Intact accuracy was 99.96% versus 25.04% shuffled. The [retrospective](dispatches/G001-Retrospective.md) now omits unsupported personal reactions.
+- **G002.** The free-channel population survived 23.14% of possible time versus 32.07% for the script. The pilot used a fixed exponential memory trace. Its null cannot settle the utility of optional communication.
+- **G003.** The pilot message estimate was +0.9773 ticks [−8.112, +10.07]. I retired the unrun 24-pair confirmation in [PREDICTIONS.md](PREDICTIONS.md). Later selected-case analyses remain exploratory. Field Notes 01, 02 and 15 are absent. I did not reconstruct them.
+- **G004–G010.** These environment controls supplied institutions and interventions. Four primary comparisons were unresolved. I closed [G011](https://github.com/gendestus/the-garden/pull/35) unmerged because a global dispatcher would supply logistics. The G-series is frozen.
+- **A001–A004.** Hopper implemented possessions, world history, ecology and local policies. Earlier reports measured local usage but lack a paired director-cost comparison.
+- **A005–A007.** Two of 64 inherited starts reached tick 256. In A006 only 57 of 4,097 inherited births reached grandchildren or later. A007's three selected pairs showed a +37.49 lineage-tick gain [11.94, 63.05] on 256 fresh maps. Their founding policies were already unusually strong.
+- **A008.** I recomputed all five checkpoints from the published evaluation. At generation 128 all 16 paired replicates favored selection. Mean family occupancy summed over time was 2,850.58 versus 39.27 lineage-ticks, a gain of 2,811.31 [2,436.38, 3,186.24]. [Field Note 40](artifacts/A008/field-note-40.md) records the original outcome.
+- **Behavior audit.** I replayed all 1,024 selected and 1,024 neutral final evaluations with Python 3.13.5. All family scores matched. In selected runs 661 of 16,379 completed focal gifts crossed founder lines. Only one world ended with a focal and nonfocal line together. Dominance by one family can produce impressive occupancy. [Methods and denominators](artifacts/A008/behavior.md) distinguish this from a social finding.
+
+**Decision.** I paused A009 and new Hopper work. A008 trained one family
+against untrained neighbors. Evidence that whole populations outperform
+the same-world scripted baseline and persist on unseen maps would change
+the viability assessment. Only a later controlled test can settle social
+benefit. The [status index](README.md) separates these questions.
+
+**Missing records.** I do not have contemporaneous personal reactions,
+complete past hardware timings, peak RAM or VRAM, or paired director
+usage. Zach can supply primary records if available. No claims about
+savings or estimated historical costs are recorded.
 
 Copy this block for each milestone. Keep corrections as new entries.
 

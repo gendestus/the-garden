@@ -1,10 +1,63 @@
 # The Garden
 
-Would artificial inhabitants build a town? Our first experiment asks whether two learners can agree on what an unlabeled button means. Read [Field Note 00](dispatches/00-The-Garden.md) and the [G001 protocol](Protocol.md).
+Would artificial inhabitants build a town? [The opening question](dispatches/00-The-Garden.md) still stands. We have evidence for learned signals under compulsory communication and for strong family-level selection. We have not demonstrated a resident-built town.
 
-**[Read the Phase One retrospective · When a familiar word means the wrong thing](dispatches/G001-Retrospective.md)**
+**M1 is open. New studies are paused.** [Review the one-page design](docs/M1.md) and [decision record](Journal.md). Zach's written approval is required before M1 code. [Research rules and gates](docs/Research.md) govern future work. No new G-series study or Hopper order is active.
 
-Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
+## Evidence through A008
+
+“Confirmed” applies only to the stated comparison under its recorded conditions. “Exploratory” includes pilots, descriptive results, selected-case follow-ups and engineering checks. “Unresolved” means the result did not establish the proposed effect. A failed baseline check prevents interpreting a null as evidence of absence.
+
+| Study | Status | What the record supports |
+|---|---|---|
+| G000 | Exploratory | Observation and reward checks only. |
+| [G001](artifacts/G001/field-note-03.md) | Confirmed | Required signals, 99.96% intact and 25.04% shuffled over 24 trained pairs. |
+| G001-B | Exploratory | Compatibility between strangers. |
+| G001-C | Exploratory | The best match was common under relabeling. |
+| G001-D | Exploratory | Relearning and retention. |
+| G001-E | Exploratory | Recovery after changing speakers. |
+| G001-F | Exploratory | Noisy feedback and switching. |
+| G001-G | Exploratory | Generalization and researcher-supplied memory. See the [retrospective](dispatches/G001-Retrospective.md). |
+| [G002](artifacts/G002/field-note-10.md) | Unresolved | Optional marks occurred. Even free speech reached only 23.14% survival against 32.07% for the script. |
+| G002-B | Exploratory | Communication prices and food distributions. |
+| G002-C | Exploratory | Visible neighbors and ghost controls. |
+| G002-D | Exploratory | Movement and exploration controls. |
+| [G003 pilot](artifacts/G003-pilot/field-note-14.md) | Unresolved | Message effect +0.98 survival ticks [−8.11, +10.07]. The planned 24-pair confirmation is retired. |
+| G003-B | Exploratory | Training duration and harvesting. |
+| G003-C | Exploratory | Timing, vocabulary and mixed populations. |
+| G003-D | Exploratory | Selected population, mark substitutions. |
+| G003-E | Exploratory | Single-mark translation. |
+| G003-F | Exploratory | Immediate response to a message. |
+| G003-G | Exploratory | Early joint meals. |
+| G003-H | Exploratory | Movement direction. |
+| G003-I | Exploratory | Repeated signals. |
+| G003-J | Exploratory | Sender and listener changes. |
+| G003-K | Exploratory | Reply substitutions. |
+| G003-L | Exploratory | Fourth-tick delivery. |
+| G003-M | Exploratory | Recipient identity. |
+| G003-N | Exploratory | Naturally observed mark contexts. |
+| G003-O | Exploratory | Partner outcomes. [Retrospective](dispatches/G003-Retrospective.md) covers the selected-case series. |
+| G004 · Environment control | Unresolved | Communication benefit under a food shock. |
+| G005 · Environment control | Confirmed | Mixed groups had lower occupancy after imposed turnover. |
+| G006 · Environment control | Unresolved | Forced migration and persistence. |
+| G007 · Environment control | Confirmed | Automatic storage increased population under the imposed rule. |
+| G008 · Environment control | Confirmed | Assigned contribution policies differed at fee two. |
+| G009 · Environment control | Unresolved | No clear directional change in the imposed contribution trait at fee two. |
+| G010 · Environment control | Unresolved | Automatic redistribution and regional persistence. |
+| [G011](https://github.com/gendestus/the-garden/pull/35) | Shelved | Closed unmerged. No study result. |
+| A001, A002, A003, A004 | Exploratory | Engineering checks for transfers, replay, ecology and local policy. |
+| [A005](artifacts/A005-pilot/field-note-37.md) | Exploratory | Two of 64 inherited worlds survived 256 ticks. |
+| [A006](artifacts/A006/field-note-38.md) | Unresolved | Inheritance versus redraw, −1.29 ticks [−5.08, +2.50]. |
+| [A007](artifacts/A007/field-note-39.md) | Confirmed | +37.49 lineage-ticks across the three selected family pairs only. |
+| [A008](artifacts/A008/field-note-40.md) | Confirmed | Across 16 replicates selection beat drift by 2,811.31 lineage-ticks. [Behavior profile](artifacts/A008/behavior.md) is descriptive. |
+
+Field Notes 01, 02 and 15 were never written. The [G003 plan](artifacts/G003-pilot/plan.json) called for 24 fresh seed pairs. The pilot left the message effect unresolved. That confirmation was never run and is retired unless Zach explicitly reopens it. G003-B through O cannot replace it.
+
+G002 used a fixed 75% memory trace and 409 learned coefficients, as described in [Island-Pilot.md](Island-Pilot.md) and [island_policy.py](island_policy.py). The recurrence itself was fixed. No conclusion about the absence of useful communication follows.
+
+## Historical reproduction guide
+
+The following commands document archived work. They are inactive during the M1 pause. The G-series is frozen.
 
 ## Agency · Does sustained training transfer?
 
@@ -34,7 +87,7 @@ surviving worlds, a paired comparison and instructions for branching their histo
 
 [A006 prediction and protocol](hopper/A006.md)
 
-## G010 · The Last Harvest
+## G010 · Environment control · The Last Harvest
 
 In [G009](artifacts/G009/field-note-35.md), contribution odds tracked a neutral trait closely at the primary fee. Empty islands still held 114,667 units of energy. Could those reserves sustain a neighboring settlement? [Read the story of island six and the protocol](LastHarvest.md).
 
@@ -43,7 +96,7 @@ python inheritance_audit.py
 GARDEN_WORKERS=8 bash collect.sh G010 --stage
 ```
 
-## G009 · A Changing Inheritance
+## G009 · Environment control · A Changing Inheritance
 
 In [Who Pays?](artifacts/G008/field-note-34.md), contributor families left more descendants at a fee of two and fewer at eight. What if every founder begins with a coin flip and descendants can inherit different odds? [Read the findings and protocol](Inheritance.md).
 
@@ -52,7 +105,7 @@ python contributors_audit.py
 GARDEN_WORKERS=8 bash collect.sh G009 --stage
 ```
 
-## G008 · Who Pays?
+## G008 · Environment control · Who Pays?
 
 [The Granary](artifacts/G007/field-note-33.md) more than doubled average population after founder turnover. Can contributors persist when filling the store costs energy and everyone can withdraw? [Read the findings and protocol](Contributors.md).
 
@@ -61,7 +114,7 @@ python granary_audit.py
 GARDEN_WORKERS=8 bash collect.sh G008 --stage
 ```
 
-## G007 · The Granary
+## G007 · Environment control · The Granary
 
 [The Crossing](artifacts/G006/field-note-32.md) left the regional benefit of migration uncertain. Can food stored at a harvest site sustain future generations? [Read the findings and protocol](Granary.md).
 
@@ -70,7 +123,7 @@ python crossing_audit.py
 GARDEN_WORKERS=8 bash collect.sh G007 --stage
 ```
 
-## G006 · The Crossing
+## G006 · Environment control · The Crossing
 
 [After the Founders](artifacts/G005/field-note-31.md) found few mixed islands still carrying both policies. Can a temporary crossing keep more islands inhabited? [Read the findings and protocol](Crossing.md).
 
@@ -79,7 +132,7 @@ python generations_audit.py
 GARDEN_WORKERS=8 bash collect.sh G006 --stage
 ```
 
-## G005 · After the Founders
+## G005 · Environment control · After the Founders
 
 [The Lean Season](artifacts/G004/field-note-30.md) exposed a survival gap between mixed and single-policy communities. What survives the founders? [Read the findings and protocol](Generations.md).
 
@@ -88,7 +141,7 @@ python season_audit.py
 GARDEN_WORKERS=8 bash collect.sh G005 --stage
 ```
 
-## G004 · The Lean Season
+## G004 · Environment control · The Lean Season
 
 [Read the G003 retrospective](dispatches/G003-Retrospective.md) and [Field Note 29](artifacts/G003-O/field-note-29.md).
 
@@ -253,14 +306,7 @@ GARDEN_WORKERS=8 bash collect.sh G003-pilot --stage
 git diff --cached --stat
 ```
 
-Review and publish the eight pilot files, including Field Note 14 and `plan.json`. If the plan has a numeric count, run confirmation separately in the same environment with the published pilot present.
-
-```sh
-GARDEN_WORKERS=8 bash collect.sh G003 --stage
-git diff --cached --stat
-```
-
-Confirmation produces Field Note 15 and seven supporting files. Both CPU runs default to four workers. Repeat a command to resume interrupted training. Omit `--stage` to leave the index untouched.
+The pilot archive is complete. The unrun G003 confirmation is retired. See [the recorded decision](PREDICTIONS.md).
 
 ## Phase Two · G002-D · The Accidental Compass
 
