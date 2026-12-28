@@ -15,9 +15,11 @@ MODEL = 'hf.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF:Q5_K_M'
 JOBS = {
     'A001':('agency','acceptance.py',()),
     'A002':('world','acceptance_world.py',('agency.py',)),
+    'A004':('colony','acceptance_colony.py',('agency.py','world.py','ecology.py')),
     'A003':('ecology','acceptance_ecology.py',('agency.py','world.py')),
 }
 ROLE = """You are Hopper, The Garden's local engineer and independent critic.
+Be concise. Aim for compact, complete code and five focused tests.
 Implement only the attached brief. Return one JSON object. Put complete Python
 source in implementation and tests, no fences. Summarize your choices in
 notes and give a scientific objection in critique. Set question to the empty
@@ -44,6 +46,7 @@ def ask(model,brief,feedback):
     with build_opener(ProxyHandler({}),NoRedirect()).open(req,timeout=900) as response:
         raw = json.loads(response.read(1_000_000))
     metrics = {k:raw.get(k) for k in ('prompt_eval_count','eval_count','done_reason','total_duration')}
+    metrics['content_chars'] = len(raw['message']['content'])
     return raw['message']['content'],metrics
 
 
@@ -142,7 +145,7 @@ def summary(report):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model',default=os.getenv('HOPPER_MODEL',MODEL))
-    parser.add_argument('job',choices=JOBS,nargs='?',default='A003')
+    parser.add_argument('job',choices=JOBS,nargs='?',default='A004')
     parser.add_argument('--show',action='store_true',help='Print the work order without running it')
     args = parser.parse_args()
     if args.show:
