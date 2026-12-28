@@ -6,6 +6,14 @@ Would artificial inhabitants build a town? Our first experiment asks whether two
 
 Follow the seven experiments from the first shared signals to the cost of remembering a speaker whose vocabulary has changed.
 
+## Agency · The last founder
+
+Two versions of world 6206 reached tick 256. One had a single founder
+left. The other had three generations of descendants. [Field Note 38](artifacts/A006/field-note-38.md)
+explores why their scores were identical and what happened across 256 paired starts.
+
+[Hopper's next assignment](hopper/A007.md) · [Local runner](hopper/README.md)
+
 ## Agency · The first populations
 
 In one world a newborn lived eight ticks longer after receiving food.
@@ -13,7 +21,7 @@ Across all 64 first transfers, the effects went both ways.
 [Field Note 37](artifacts/A005-pilot/field-note-37.md) includes the two
 surviving worlds, a paired comparison and instructions for branching their histories.
 
-[Hopper's next assignment](hopper/A006.md) · [Local runner](hopper/README.md)
+[A006 prediction and protocol](hopper/A006.md)
 
 ## G010 · The Last Harvest
 
