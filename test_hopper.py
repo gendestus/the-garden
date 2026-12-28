@@ -59,7 +59,7 @@ class HopperTests(unittest.TestCase):
         self.assertIn('def resolve(',run.brief('A002'))
         self.assertNotIn('def resolve(',run.brief('A001'))
         self.assertNotIn('class Contract',run.brief('A002'))
-        for job,module in [('A001','agency'),('A002','world'),('A003','ecology'),('A004','colony'),('A006','transmission')]:
+        for job,module in [('A001','agency'),('A002','world'),('A003','ecology'),('A004','colony'),('A006','transmission'),('A007','transplant')]:
             def inspect(cmd,**kwargs):
                 folder = run.Path(cmd[cmd.index('/work')-1])
                 self.assertEqual(cmd[-1],'test_'+module)
