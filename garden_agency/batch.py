@@ -10,13 +10,13 @@ MENU = [0,1,2,3]+[4,5,6]*4
 TARGETS = [0]*4+[i for i in range(1,5) for _ in range(3)]
 
 
-def initial(seeds):
+def initial(seeds, springs=CELLS//2):
     """Generate geography, initial positions and test weights per seed."""
     rows = []
     for seed in seeds:
         rng = np.random.default_rng(int(seed))
         spring = np.zeros(CELLS,dtype=bool)
-        spring[rng.choice(CELLS,CELLS//2,replace=False)] = True
+        spring[rng.choice(CELLS,springs,replace=False)] = True
         pos = np.zeros(N,dtype=np.int64)
         pos[:FOUNDERS] = rng.choice(CELLS,FOUNDERS,replace=False)
         live = (np.arange(N)<FOUNDERS).astype(np.int64)
@@ -175,6 +175,8 @@ class Batch:
         by_rank[r,rank] = 1*(bud&best)
         ordinal = self.scan(by_rank)[r,rank]
         born = bud & best & (ordinal <= (N-self.sum(live))[:,None])
+        # Passive audit masks in starting parent slots. Exclude lost cell contests.
+        self.cap_denied = bud & best & ~born
         moved = move & self.first(dst,rank,move|born,CELLS)
         where = x.where(moved,dst,pos)
         energy = en+8*eat-8*born-1*live
