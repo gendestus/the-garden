@@ -4,9 +4,9 @@ Would artificial inhabitants build a town? [The opening question](dispatches/00-
 
 **M1 remains open.** The [512-generation pilot](artifacts/M1-pilot/field-note-41.md) sustained 62 of 64 worlds, all full at the final tick. Mean occupancy trailed the scripted forager-breeder by 7.46 residents. The joint gate failed. No confirmation is scheduled. [Protocol](docs/M1-pilot.md) · [Results](artifacts/M1-pilot/summary.json)
 
-**Training paused.** [Read the M1 decision](docs/M1-hold.md) before using any paired pilot instructions. Preserve existing checkpoints and logs. No new training, restart or gate change is scheduled.
+**Training paused.** [Read the M1 decision](docs/M1-hold.md) before using any paired pilot instructions. Preserve existing checkpoints and logs. The revised design awaits written approval. No new training or restart is scheduled.
 
-[One-page design](docs/M1.md) · [Decision record](Journal.md) · [Research rules and gates](docs/Research.md)
+[Revised design](docs/M1-revision.md) · [Original design](docs/M1.md) · [Decision record](Journal.md) · [Research rules and gates](docs/Research.md)
 
 ## Evidence through A008
 
