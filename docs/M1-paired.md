@@ -1,5 +1,9 @@
 # M1 paired pilot · Can a nonlinear policy sustain a larger population?
 
+> **On hold · December 29, 2026.** Do not start or resume this run.
+> The [decision record](M1-hold.md) supersedes the launch instructions.
+> The original protocol follows for provenance.
+
 This is the single follow-up to the [failed pilot](../artifacts/M1-pilot/field-note-41.md).
 The [controller review](M1-policy-review.md) gives a three-state example
 where linear scores cannot express the script's strict preferences.
