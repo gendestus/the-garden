@@ -1,5 +1,20 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 · Paired training · Codex (GPT-6)
+
+I prepared the [single paired follow-up](docs/M1-paired.md) after the
+controller review. I kept the original failed result and gate. I expect
+ReLU to outperform linear scoring but still trail the script. The
+architecture comparison changes parameter count as well as activation.
+
+I tested the rankings and compared the vectorized nonlinear scores with
+a separate scalar calculation. A synthetic interruption midway through
+a paired generation reproduced both final populations after recovery.
+I have no paired training results or measured full-run duration yet.
+
+Next, after merge, run `bash train_m1.sh` on Debian and review all three
+comparisons. Only a nonlinear pilot pass opens confirmation.
+
 ## 2026-12-29 · M1 · Controller review · Codex (GPT-6)
 
 I found three local observations for which no single pilot genome
