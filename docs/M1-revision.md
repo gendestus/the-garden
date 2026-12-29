@@ -1,7 +1,6 @@
 # M1 revision · Can a population sustain itself when food is limited?
 
-**December 29, 2026 · Design for Zach's written approval.** No study code
-or run is authorized by this page. The [first pilot](../artifacts/M1-pilot/field-note-41.md)
+**December 29, 2026 · Design approved in PR #50.** See the [qualification protocol](M1-qualification.md). The [first pilot](../artifacts/M1-pilot/field-note-41.md)
 failed under its original rules. Its [paired follow-up](M1-hold.md) is
 on hold. Keep those results and any partial files separate.
 
@@ -31,7 +30,7 @@ founder in its arm and ordinary birth mutation (SD 0.1). Use separate
 development maps to check feasibility before freezing the candidate.
 If no candidate is credible, report the blocker without opening the panel.
 
-**Proposed qualification checks.** Late means ticks 1,025–2,048. Count
+**Qualification checks.** Late means ticks 1,025–2,048. Count
 zeros after extinction in all means. Require all of the following.
 
 - Both arms finish inhabited on ≥58/64 maps. The hand-set arm must
