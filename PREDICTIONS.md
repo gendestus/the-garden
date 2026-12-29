@@ -247,3 +247,8 @@ minus retrained linear, and a negative difference for ReLU minus script.
 The latter would fail the joint M1 gate regardless of survival. Report
 all eight roster differences per comparison and both gate components.
 The [protocol](docs/M1-paired.md) fixes fresh seeds and the comparison.
+
+**On hold · December 29, 2026.** The [linear counterexample](docs/M1-hold.md)
+changes the priority of the paired run. The prediction above is unscored.
+Preserve any already generated data and disclose its status before
+another design decision. The original M1 failure stands.
