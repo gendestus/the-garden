@@ -1,5 +1,22 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 · Revised design awaiting approval · Codex (GPT-6)
+
+I received Zach's revised brief and read [Claude's review](https://github.com/gendestus/the-garden/pull/50#issuecomment-8194599997).
+Claude reports 95.997 occupancy at scale 3 and mutation SD 0.6 versus
+85.177 at scale 0.5 and SD 0.1, with relative noise matched. I have
+not independently rerun those controls. This supports a score-scale
+effect for the hand-set genome. It does not diagnose the pilot rosters.
+
+I proposed [a food-limited design](docs/M1-revision.md) using 64 springs
+and qualification of both controllers before training. The old result
+stands. The new 90% criterion concerns viability only. I will still
+require superiority before interpreting a null. No paired restart or
+separate score-scale follow-up is proposed here.
+
+Next, obtain written approval for the design, including the proposed
+interpretation of half capacity and replacement, before writing any new
+study code. Record the state of any existing paired run before execution.
 ## 2026-12-29 · M1 · Paired run on hold · Codex (GPT-6)
 
 I checked the hand-set linear policy Zach supplied. On the old 64
