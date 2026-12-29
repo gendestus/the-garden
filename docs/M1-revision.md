@@ -10,9 +10,11 @@ on hold. Keep those results and any partial files separate.
 physics. Fix 64 uniformly placed springs, one unit initially and a refill
 only when empty every eight ticks. Keep 2,048 ticks. Each unit yields
 eight energy. Even perfect harvesting supplies at most 64 maintenance
-units per tick in steady state. The earlier 32-map audit suggests about
-48 residents with the old script. The replacement script has not been
-tested. Do not sweep densities after seeing controller performance.
+units per tick in steady state. On 32 reused development maps, [Claude's
+implementation](https://github.com/gendestus/the-garden/pull/50#issuecomment-8195060754) averaged
+58.88 late residents and peaked at 66. The example linear roster
+averaged 27.85 despite 32/32 survival. These are reviewer estimates.
+Reserve fresh maps for qualification. Do not sweep spring densities.
 
 **Local comparator.** When energy is at least 32 and a neighbor cell
 is free, bud into a free cell. Otherwise eat carried food, take available
@@ -25,15 +27,28 @@ privileged census, assigned transfers, forced deaths or birth service.
 **Feasibility before training.** In a later protocol PR freeze the script
 and one hand-set 56-weight linear genome, including score scale, before
 opening 64 matched, unseen qualification maps. Use the genome for every
-founder in its arm and ordinary birth mutation (SD 0.1). Require each
-arm to finish inhabited on at least 58 maps. Proposed checks for the
-brief's qualitative requirements are script mean occupancy of 40–56
-in ticks 1,025–2,048 (48 ± 8, leaving at least 40 slots free on average),
-observed deaths and at least as many births as
-deaths across that window, including births to nonfounders. Report
-per-map counts, founder persistence and depth for both arms. If either
-arm fails survival, or the script fails the environment checks, stop
-and report to Zach. No training, retuning or substitute map panel.
+founder in its arm and ordinary birth mutation (SD 0.1). Use separate
+development maps to check feasibility before freezing the candidate.
+If no candidate is credible, report the blocker without opening the panel.
+
+**Proposed qualification checks.** Late means ticks 1,025–2,048. Count
+zeros after extinction in all means. Require all of the following.
+
+- Both arms finish inhabited on ≥58/64 maps. The hand-set arm must
+  also reach ≥90% of the script's late mean (ratio of panel means).
+- Aim for 48 scripted residents. Keep a floor of 40 for scale. Replace
+  the 56 upper cutoff with a direct headroom check. Across all 64 maps,
+  no otherwise successful late scripted birth may be rejected solely
+  by the 96-slot limit. Record peak occupancy and ticks at capacity.
+- On ≥58 maps the script must finish inhabited and show both a late
+  death and a late birth by a parent born in the episode. Across all
+  64 maps require mean occupancy in ticks 1,537–2,048 to be ≥95% of
+  that in ticks 1,025–1,536. The 5% tolerance permits small fluctuations
+  while flagging sustained losses. Report paired changes by map, deaths,
+  births by parent generation and founder persistence for both arms.
+
+If any check fails, stop and report to Zach. No training, retuning or
+replacement panel. Passing qualification establishes feasibility only.
 
 **Evolution and gate.** Start fresh random linear rosters. Keep eight
 independent replicates, each with 32 communities of 64 founders, four
