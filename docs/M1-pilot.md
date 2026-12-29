@@ -27,10 +27,16 @@ why CUDA lost or predict performance of a different implementation.
 No GPU or Windows host is needed for this pilot.
 
 At width 128 the pool processed about 47,399 world ticks per second.
-At that rate, 32,768 training episodes of 2,048 ticks take about 24
-minutes. This extrapolation omits selection and disk writes, includes
-short-run setup and assumes all episodes run to the horizon. Actual
-time will be measured by generation.
+At that rate, 524,288 training episodes × 2,048 ticks take about 6.3
+hours. This estimate excludes diagnostics, selection and disk writes,
+includes short-run setup and assumes all episodes run to the horizon.
+The runner updates remaining training time from the current session's
+mean generation duration. It can change as populations persist longer.
+
+Zach confirmed the original schedule had not started. This revision
+supersedes the 128-generation plan before execution. It expands the
+training budget sixteenfold. The eight independent replicates, 56
+weights per resident, physics, episode length and gate stay fixed.
 
 ## Before training
 
@@ -52,21 +58,21 @@ No data-dependent changes to the script or environment.
 ## Training and holdout
 
 - Use eight independent workers, one replicate each. In each generation
-  each worker processes two batches of 16 worlds. Each contains eight
-  candidate communities on the same two maps. Generate a fresh random
+  each worker processes eight batches of 16 worlds. Each contains four
+  candidate communities on the same four maps. Generate a fresh random
   ordering of founder cells on each map. Keep the same placement, slot
   priority permutation, action uniforms and mutation draws across
-  candidates on a given map. The map seed is 100000 + 2 × (128 × replicate
+  candidates on a given map. The map seed is 100000 + 4 × (512 × replicate
   + generation) + map index, all indices zero-based.
-- Initialize 16 rosters of 64 genomes per replicate from independent
-  uniform weights in [−1,1], keyed by (300000, replicate). Draw 16
+- Initialize 32 rosters of 64 genomes per replicate from independent
+  uniform weights in [−1,1], keyed by (300000, replicate). Draw 32
   whole parent rosters with replacement proportional to their mean
-  occupancy across both maps. Use uniform selection if all scores are
+  occupancy across all four maps. Use uniform selection if all scores are
   zero. Mutate every copied weight with independent Gaussian noise of
   SD 0.1, keyed by (400000, replicate, generation). The next generation
   starts from mutated founder rosters. No within-episode survivor is
-  exported to replace them. Use exactly 128 rounds of selection.
-- Freeze offspring index zero per replicate after round 128. Evaluate
+  exported to replace them. Use exactly 512 rounds of selection.
+- Freeze offspring index zero per replicate after round 512. Evaluate
   each on eight consecutive maps starting at 200000 + 8 × replicate.
   Pair each with the identical local forager-breeder script from M1,
   including its offspring. Script action precedence is eat, take, bud,
@@ -78,6 +84,25 @@ No data-dependent changes to the script or environment.
   interval with seven degrees of freedom. Report terminal founder
   families, births and deaths descriptively. No filtering or best
   checkpoint selection.
+
+## Reading the learning curve
+
+Before selection and after rounds 16, 32, 64, 128, 256, 384 and 512,
+save roster zero from each replicate. Evaluate each on the same eight
+development maps starting at 94000 + 8 × replicate (94000–94063 in total).
+Training uses 100000–116383. Pilot maps 200000–200063 remain untouched
+until training ends. Development scores never affect selection, duration,
+hyperparameters or the final roster choice.
+
+Report all eight checkpoints. Compare mean post-step occupancy at 512
+minus 128 within each replicate and report the eight differences and
+their mean descriptively. Inspect the last two intervals for diminishing
+gains alongside inhabited counts and surviving founder families.
+The checkpoints share ancestry and maps. They are repeated observations,
+not independent trials. This comparison describes continued training
+under the expanded settings. It cannot isolate the effects of more
+candidates or more maps, establish an optimal stopping time or compare
+against the unrun original design.
 
 **Prediction.** I predict failure of the joint gate because I expect
 the script to equal or exceed evolved mean occupancy. Whole-roster
@@ -91,10 +116,10 @@ frozen rosters. M1 stays open until confirmation.
 ## Records and recovery
 
 Publish the small files under `artifacts/M1-pilot/` including the manifest,
-preflight, generation means by replicate and summary. A blocked run has
+preflight, generation means by replicate, development.json and summary. A blocked run has
 no training curve. Retain `runs/M1/pilot/` locally for replication and
 confirmation. It holds the latest generation checkpoint, frozen.npy,
-worlds.json and evaluation birth logs (map, tick, child, parent, founder
+eight roster snapshots, development records, worlds.json and evaluation birth logs (map, tick, child, parent, founder
 family, no header). Summary hashes identify those files. No automatic
 upload. Repeating the command after interruption rechecks development
 maps and resumes at the last complete generation on the same commit
