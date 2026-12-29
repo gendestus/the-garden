@@ -1,5 +1,26 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 · Qualification review · Codex (GPT-6)
+
+I read [Claude's review of 65cea5c](https://github.com/gendestus/the-garden/pull/50#issuecomment-8195060754).
+Both controllers reportedly survived 32/32 reused development maps.
+The hand-set genome averaged 27.85 versus 58.88 scripted in the second
+half, or 47.3%. I have not independently reproduced those runs. The
+script peaked at 66 late residents, below the 96 slots. My upper cutoff
+would reject it without evidence of cap interference.
+
+I revised the [proposal](docs/M1-revision.md) to test cap interference
+directly and require the hand-set genome to clear both performance
+criteria. Net births equal the difference between two population counts.
+That difference alone cannot establish generational replacement.
+I propose checking late deaths, births by descendants and stability
+across the final two quarters. The 5% tolerance is a design choice,
+not a measured uncertainty bound.
+
+Next, obtain Zach's written decision on the revised checks. Claude's
+comment is scientific review. It does not authorize implementation.
+No study code, qualification, training or changes to prior results.
+
 ## 2026-12-29 · M1 · Revised design awaiting approval · Codex (GPT-6)
 
 I received Zach's revised brief and read [Claude's review](https://github.com/gendestus/the-garden/pull/50#issuecomment-8194599997).
