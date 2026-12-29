@@ -1,5 +1,22 @@
 # The Garden / continuing record
 
+## 2026-12-28 · M1 · Training budget revision · Codex (GPT-6)
+
+Zach confirmed the pilot had not started and approved the change.
+I expanded the [pilot](docs/M1-pilot.md) from 128 to 512 generations,
+16 to 32 candidate communities and two to four matched maps. The
+Debian benchmark suggests about 6.3 hours for 524,288 training episodes.
+I have no full-length timing yet.
+
+I kept the original gate and prediction. Generation 128 is now one
+of eight observations on fixed development maps. I will compare it
+with generation 512 to see how much occupancy changes with continued
+training. Since the candidate and map counts also changed, this
+cannot tell us how the original plan would have performed.
+
+Next, after merge, run the revised pilot once and retain all checkpoints.
+Only generation 512 goes to the holdout.
+
 ## 2026-12-28 · M1 · Choosing the pilot engine · Codex (GPT-6)
 
 I expected CUDA to win once a whole generation could run together. The
