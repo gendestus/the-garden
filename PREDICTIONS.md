@@ -229,3 +229,8 @@ will be at or below the scripted baseline and the joint gate will fail.
 Report both the paired difference and the count inhabited at tick 2,048.
 Only ≥58/64 inhabited and a strictly positive paired difference advance
 to a separately preregistered confirmation.
+
+Before execution, Zach approved increasing training to 512 generations,
+32 communities and four maps per generation. The gate prediction stands.
+Report the generation 512 minus 128 development occupancy change by
+replicate descriptively. Only generation 512 enters the pilot holdout.
