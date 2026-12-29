@@ -27,12 +27,12 @@ def initial(seeds):
     return {k:np.stack([r[k] for r in rows]) for k in rows[0]}
 
 
-def draws(seeds,tick):
+def draws(seeds,tick,shape=(7,8)):
     """Address random inputs by world and tick. Restart requires no hidden RNG state."""
     rows = []
     for seed in seeds:
         rng = np.random.default_rng([int(seed),tick,19037])
-        rows.append((rng.permutation(N),rng.random(N),rng.normal(0,.1,(N,7,8))))
+        rows.append((rng.permutation(N),rng.random(N),rng.normal(0,.1,(N,*shape))))
     return tuple(np.stack(column) for column in zip(*rows))
 
 
@@ -102,6 +102,14 @@ class Batch:
         neighbor = grid[r[:,:,None],cells]
         return cells,neighbor,valid
 
+    def score(self, f):
+        # Keep the order of scalar additions in Colony.choose.
+        w = self.s['genes'][:,:,self.menu,:]
+        scores = w[:,:,:,0]
+        for j,feature in enumerate(f,1):
+            scores = scores+w[:,:,:,j]*feature
+        return scores
+
     def policy(self,coin,cells,neighbor,valid):
         x,s,r = self.x,self.s,self.rows
         idx = self.target
@@ -110,15 +118,11 @@ class Batch:
         occupied = (other>=0)&(idx!=0)
         ok = valid[:,:,idx] & ((self.menu==5)==occupied)
         local = s['ground'][r,s['pos']]>0
-        # Keep the order of scalar additions in Colony.choose.
-        w = s['genes'][:,:,self.menu,:]
         f = (s['energy'][:,:,None]/16.,s['pack'][:,:,None]/2.,local[:,:,None],
              s['ground'][r[:,:,None],targets]>0,occupied,
              x.where(occupied,s['pack'][r[:,:,None],other],0)/2.,
              s['spring'][r[:,:,None],targets])
-        scores = w[:,:,:,0]
-        for j,feature in enumerate(f,1):
-            scores = scores+w[:,:,:,j]*feature
+        scores = self.score(f)
         scores = x.where(ok,scores,-float('inf'))
         peak = x.amax(scores,dim=2,keepdim=True) if self.torch else np.max(scores,axis=2,keepdims=True)
         weights = x.exp(scores-peak)

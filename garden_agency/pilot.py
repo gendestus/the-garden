@@ -54,23 +54,29 @@ def uniform(batch, coin):
 
 
 def simulate(job):
-    seeds, policies, mode, horizon, log = job
+    seeds, policies, mode, horizon, log, *options = job
+    full_horizon = bool(options and options[0])
     state = initial(seeds)
+    engine = Batch
+    if mode == "relu":
+        from .nonlinear import Nonlinear
+        engine = Nonlinear
+        state["genes"] = np.zeros((len(seeds), N, 1, 127))
     if policies is not None:
         state["genes"][:, :FOUNDERS] = policies
-    batch = Batch(state)
-    controller = {"script": script, "uniform": uniform, "genes": None}[mode]
+    batch = engine(state)
+    controller = {"script": script, "uniform": uniform, "genes": None, "relu": None}[mode]
     stream = open(log, "w") if log else None
     try:
         for tick in range(horizon):
-            noise = draws(seeds, tick)
+            noise = draws(seeds, tick, state["genes"].shape[-2:])
             action = controller(batch, noise[1]) if controller else None
             _, _, _, child, parents = batch.step(noise, action)
             if stream:
                 for row, slot in zip(*np.nonzero(child)):
                     stream.write(f"{seeds[row]},{tick+1},{batch.s['identity'][row,slot]},"
                                  f"{parents[row,slot]},{batch.s['family'][row,slot]}\n")
-            if not batch.s["energy"].any():
+            if not full_horizon and not batch.s["energy"].any():
                 break
     finally:
         if stream:
@@ -83,12 +89,12 @@ def simulate(job):
             for i, seed in enumerate(seeds)]
 
 
-def evaluate(pool, seeds, mode, policies=None, logdir=None, horizon=HORIZON, width=4):
+def evaluate(pool, seeds, mode, policies=None, logdir=None, horizon=HORIZON, width=4, full_horizon=False):
     jobs = []
     for i in range(0, len(seeds), width):
         log = logdir / f"{mode}-{i}.csv" if logdir else None
         weights = policies[i:i+width] if policies is not None else None
-        jobs.append((seeds[i:i+width], weights, mode, horizon, log))
+        jobs.append((seeds[i:i+width], weights, mode, horizon, log, full_horizon))
     return [row for group in pool.map(simulate, jobs, chunksize=1) for row in group]
 
 
@@ -115,8 +121,8 @@ def train_one(args):
     return offspring(population, scores, rep, generation), scores
 
 
-def summary(evolved, script_rows):
-    if len(evolved) != 64 or [r["seed"] for r in evolved] != list(range(200000, 200064)):
+def summary(evolved, script_rows, first_seed=200000):
+    if len(evolved) != 64 or [r["seed"] for r in evolved] != list(range(first_seed, first_seed + 64)):
         raise ValueError("Expected all 64 ordered pilot maps")
     if [r["seed"] for r in script_rows] != [r["seed"] for r in evolved]:
         raise ValueError("Unpaired maps")
