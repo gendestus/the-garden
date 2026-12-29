@@ -4,7 +4,7 @@ Would artificial inhabitants build a town? [The opening question](dispatches/00-
 
 **M1 remains open.** The [512-generation pilot](artifacts/M1-pilot/field-note-41.md) sustained 62 of 64 worlds, all full at the final tick. Mean occupancy trailed the scripted forager-breeder by 7.46 residents. The joint gate failed. No confirmation is scheduled. [Protocol](docs/M1-pilot.md) · [Results](artifacts/M1-pilot/summary.json)
 
-**Next run · [M1 paired pilot](docs/M1-paired.md).** After merge on Debian, run `bash train_m1.sh` in the Garden environment. It trains linear and nonlinear populations from scratch on matched maps. Publish `artifacts/M1-paired/` and retain `runs/M1/paired/` locally.
+**Training paused.** [Read the M1 decision](docs/M1-hold.md) before using any paired pilot instructions. Preserve existing checkpoints and logs. No new training, restart or gate change is scheduled.
 
 [One-page design](docs/M1.md) · [Decision record](Journal.md) · [Research rules and gates](docs/Research.md)
 
