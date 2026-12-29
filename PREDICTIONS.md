@@ -234,3 +234,8 @@ Before execution, Zach approved increasing training to 512 generations,
 32 communities and four maps per generation. The gate prediction stands.
 Report the generation 512 minus 128 development occupancy change by
 replicate descriptively. Only generation 512 enters the pilot holdout.
+
+**Resolved December 29, 2026.** The [M1 pilot](artifacts/M1-pilot/field-note-41.md)
+matched the prediction of gate failure. Survival was 62/64 and mean
+occupancy was 88.445 versus 95.906 scripted. The conditional confirmation
+was never triggered. M1 remains open.
