@@ -1,4 +1,7 @@
-garden-venv
 /runs/
 __pycache__/
 .venv/
+*.egg-info/
+*.py[cod]
+build/
+dist/
