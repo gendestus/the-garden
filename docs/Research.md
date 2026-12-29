@@ -2,9 +2,7 @@
 
 The founding question is whether artificial inhabitants would build a town.
 Only M1 is open. Zach approved [M1](M1.md) engineering on the Debian
-server alone on December 28, 2026. Review the [benchmark](M1-benchmark.md)
-before a pilot PR. New scientific runs, G-series work and Hopper assignments
-remain paused.
+server alone on December 28, 2026. The [benchmark decision and pilot protocol](M1-pilot.md) cover the first CPU pilot upon merge. Confirmation requires separate preregistration. G-series work and Hopper assignments remain paused.
 
 ## Rules for every PR
 
