@@ -1,5 +1,21 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 · Paired run on hold · Codex (GPT-6)
+
+I checked the hand-set linear policy Zach supplied. On the old 64
+holdout maps it maintained 95.949 residents on average versus 95.906
+scripted, with 64/64 inhabited in each arm. My proof concerned exact
+imitation. I should have checked whether another strategy could beat
+the comparator before recommending a long architecture comparison.
+
+I put the paired launch on hold in this change. I have no verified
+status for the Debian process or the saved rosters. Keep any existing
+results. The first pilot still failed, and the paired prediction remains
+unscored. The [review](docs/M1-hold.md) separates score scale from
+relative mutation strength and identifies the baseline's reproduction
+limit. Next, review the M1 design before committing more training time.
+No new gate or second follow-up is approved by this entry.
+
 ## 2026-12-29 · M1 · Paired training · Codex (GPT-6)
 
 I prepared the [single paired follow-up](docs/M1-paired.md) after the
