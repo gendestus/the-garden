@@ -239,3 +239,11 @@ replicate descriptively. Only generation 512 enters the pilot holdout.
 matched the prediction of gate failure. Survival was 62/64 and mean
 occupancy was 88.445 versus 95.906 scripted. The conditional confirmation
 was never triggered. M1 remains open.
+
+## M1 paired pilot · December 29, 2026
+
+I predict a positive generation-512 mean occupancy difference for ReLU
+minus retrained linear, and a negative difference for ReLU minus script.
+The latter would fail the joint M1 gate regardless of survival. Report
+all eight roster differences per comparison and both gate components.
+The [protocol](docs/M1-paired.md) fixes fresh seeds and the comparison.
