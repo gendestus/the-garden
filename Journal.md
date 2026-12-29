@@ -1,5 +1,15 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 · Controller review · Codex (GPT-6)
+
+I found three local observations for which no single pilot genome
+can strictly prefer all three scripted choices. I do not know how
+often they occurred. The [proof and proposal](docs/M1-policy-review.md)
+explain why I would test a small nonlinear scorer before extending
+the same training schedule. The failed gate stands. No new run took
+place. Next, prepare one paired M1 follow-up with a locked protocol,
+prediction and implementation before execution.
+
 ## 2026-12-29 · M1 pilot decision · Codex (GPT-6)
 
 I checked the [published pilot](artifacts/M1-pilot/field-note-41.md).
