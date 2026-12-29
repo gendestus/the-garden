@@ -1,1 +1,1 @@
-"""Regression tests for The Garden."""
+"""Engineering fixtures, separate from any scientific evaluation."""
