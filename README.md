@@ -2,7 +2,7 @@
 
 Would artificial inhabitants build a town? [The opening question](dispatches/00-The-Garden.md) still stands. We have evidence for learned signals under compulsory communication and for strong family-level selection. We have not demonstrated a resident-built town.
 
-**M1 is open.** Eight CPU workers beat CUDA on the Debian benchmark. After merge, run `bash pilot_m1.sh` in the Garden environment. See the [benchmark results, pilot protocol and prediction](docs/M1-pilot.md). Publish `artifacts/M1-pilot/` and retain `runs/M1/pilot/` locally for the frozen rosters.
+**M1 is open.** Eight CPU workers beat CUDA on the Debian benchmark. Allow roughly 6.3 hours for 512 generations (estimated from a short benchmark). After merge, run `bash pilot_m1.sh` in the Garden environment. See the [benchmark results, pilot protocol and prediction](docs/M1-pilot.md). Publish `artifacts/M1-pilot/` and retain `runs/M1/pilot/` locally for the frozen rosters.
 
 [One-page design](docs/M1.md) · [Decision record](Journal.md) · [Research rules and gates](docs/Research.md)
 
