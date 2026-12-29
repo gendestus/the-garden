@@ -15,7 +15,10 @@ from scipy.stats import t
 from .batch import Batch, FOUNDERS, N, initial, draws
 from .verify import verify, restart
 
-REPS, CANDIDATES, GENERATIONS, HORIZON = 8, 16, 128, 2048
+REPS, CANDIDATES, GENERATIONS, HORIZON = 8, 32, 512, 2048
+MAPS = 4
+CHECKPOINTS = (0, 16, 32, 64, 128, 256, 384, 512)
+DEVELOPMENT = tuple(range(94000, 94064))
 ROOT = Path("runs/M1/pilot")
 PUBLIC = Path("artifacts/M1-pilot")
 
@@ -102,13 +105,13 @@ def offspring(population, scores, rep, generation):
 
 def train_one(args):
     rep, generation, population, horizon = args
-    seeds = [100000 + 2 * (rep * GENERATIONS + generation) + i for i in range(2)]
-    # Eight candidates per job slice, each on both maps. Paired exogenous draws.
+    seeds = [100000 + MAPS * (rep * GENERATIONS + generation) + i for i in range(MAPS)]
+    # Keep 16 worlds per worker, with identical map draws across communities.
     rows = []
-    for group in np.split(population, 2):
-        rows.extend(simulate((seeds * len(group), np.repeat(group, 2, axis=0),
+    for group in np.split(population, len(population) * MAPS // 16):
+        rows.extend(simulate((seeds * len(group), np.repeat(group, MAPS, axis=0),
                               "genes", horizon, None)))
-    scores = np.asarray([r["occupancy"] for r in rows]).reshape(-1, 2).mean(1)
+    scores = np.asarray([r["occupancy"] for r in rows]).reshape(-1, MAPS).mean(1)
     return offspring(population, scores, rep, generation), scores
 
 
@@ -150,6 +153,52 @@ def save_state(path, generation, pop, history):
     tmp.replace(path)
 
 
+def observe(pool, generation, pop):
+    """Read-only longitudinal diagnostic. Never rank or select by these maps."""
+    frozen = pop[:, 0].copy()
+    np.save(ROOT / f"rosters-{generation}.npy", frozen, allow_pickle=False)
+    rows = evaluate(pool, DEVELOPMENT, "genes", np.repeat(frozen, 8, axis=0))
+    per_rep = np.array([row["occupancy"] for row in rows]).reshape(REPS, 8).mean(1)
+    result = dict(generation=generation, occupancy=float(per_rep.mean()),
+                  occupancy_by_replicate=per_rep.tolist(),
+                  inhabited=sum(row["final"] > 0 for row in rows),
+                  mean_terminal_families=float(np.mean([row["families"] for row in rows])))
+    write(ROOT / f"development-{generation}.json", result)
+    print("Development", generation, result["occupancy"], flush=True)
+
+
+def train(pool):
+    path = ROOT / "training.npz"
+    if path.exists():
+        with np.load(path, allow_pickle=False) as saved:
+            gen, pop, history = int(saved["generation"]), saved["pop"], saved["history"]
+    else:
+        gen = 0
+        pop = np.stack([founders(r) for r in range(REPS)])
+        history = np.zeros((GENERATIONS, REPS, CANDIDATES))
+        observe(pool, 0, pop)
+    started = time.perf_counter()
+    for g in range(gen, GENERATIONS):
+        start = time.perf_counter()
+        results = pool.map(train_one, [(r,g,pop[r],HORIZON) for r in range(REPS)])
+        pop = np.stack([p for p,_ in results])
+        history[g] = np.stack([s for _,s in results])
+        # Commit the generation only after its diagnostic has been written.
+        if g+1 in CHECKPOINTS:
+            observe(pool, g+1, pop)
+        save_state(path, g+1, pop, history)
+        average = (time.perf_counter()-started)/(g+1-gen)
+        elapsed = time.perf_counter()-start
+        print(f"Generation {g+1}/{GENERATIONS} mean {history[g].mean():.3f} "
+              f"{elapsed:.1f}s, estimated {(GENERATIONS-g-1)*average/60:.1f} min left", flush=True)
+    write(PUBLIC / "curve.json", history.mean(2).tolist())
+    diagnostics = [
+        json.loads((ROOT / f"development-{g}.json").read_text()) for g in CHECKPOINTS
+    ]
+    write(PUBLIC / "development.json", diagnostics)
+    return pop[:, 0].copy()
+
+
 def main():
     paths = sorted(Path("garden_agency").glob("*.py")) + [
         Path(p) for p in ("world.py","ecology.py","colony.py","docs/M1-pilot.md","pilot_m1.sh")]
@@ -182,31 +231,18 @@ def main():
         if not check["uniform"] < check["script"] < N:
             write(report, dict(status="blocked", preflight=check))
             return
-        path = ROOT / "training.npz"
-        if path.exists():
-            with np.load(path, allow_pickle=False) as saved:
-                gen, pop, history = int(saved["generation"]), saved["pop"], saved["history"]
-        else:
-            gen = 0
-            pop = np.stack([founders(r) for r in range(REPS)])
-            history = np.zeros((GENERATIONS, REPS, CANDIDATES))
-        for g in range(gen, GENERATIONS):
-            start = time.perf_counter()
-            results = pool.map(train_one, [(r,g,pop[r],HORIZON) for r in range(REPS)])
-            pop = np.stack([p for p,_ in results])
-            history[g] = np.stack([s for _,s in results])
-            save_state(path, g+1, pop, history)
-            elapsed = time.perf_counter()-start
-            print(f"Generation {g+1}/{GENERATIONS} mean {history[g].mean():.3f} "
-                  f"{elapsed:.1f}s, estimated {(GENERATIONS-g-1)*elapsed/60:.1f} min left", flush=True)
-        write(PUBLIC / "curve.json", history.mean(2).tolist())
-        frozen = pop[:, 0].copy()
+        frozen = train(pool)
         np.save(ROOT / "frozen.npy", frozen, allow_pickle=False)
         seeds = list(range(200000, 200064))
         evolved = evaluate(pool, seeds, "genes", np.repeat(frozen, 8, axis=0), ROOT)
         baseline = evaluate(pool, seeds, "script", logdir=ROOT)
         write(ROOT / "worlds.json", dict(evolved=evolved, script=baseline))
         result = summary(evolved, baseline)
+        dev = {row["generation"]: np.array(row["occupancy_by_replicate"])
+               for row in json.loads((PUBLIC / "development.json").read_text())}
+        delta = dev[512] - dev[128]
+        result["development_512_minus_128"] = dict(mean=float(delta.mean()),
+                                                   by_replicate=delta.tolist())
         result.update(status="complete", files={p.name:sha(p) for p in sorted(ROOT.iterdir())
                       if p.is_file() and p.suffix in (".csv",".npz",".npy",".json")})
         write(report, result)
