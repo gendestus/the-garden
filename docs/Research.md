@@ -1,8 +1,10 @@
 # Research decisions after A008
 
 The founding question is whether artificial inhabitants would build a town.
-Only M1 is open. Zach approved [M1](M1.md) engineering on the Debian
-server alone on December 28, 2026. The [benchmark decision and pilot protocol](M1-pilot.md) cover the first CPU pilot upon merge. Confirmation requires separate preregistration. G-series work and Hopper assignments remain paused.
+Only M1 is open. Training is on hold. The [revised design](M1-revision.md)
+awaits Zach's written approval before new implementation. Preserve the
+[first pilot](M1-pilot.md) and its original failed gate. G-series work
+and Hopper assignments remain paused.
 
 ## Rules for every PR
 
@@ -21,7 +23,7 @@ Each gate requires a pilot and a preregistered fresh-seed confirmation.
 A failure stays on the record and leaves that milestone open. Thresholds
 belong to Zach. Do not change the environment to turn a failed gate into a pass.
 
-- **M1 · Viability.** Whole populations on at least 32 × 32 cells with room for at least 64 residents. At least 58 of 64 unseen worlds inhabited at tick 2,048 and mean occupancy higher than the matched script.
+- **M1 · Viability under food limitation.** Retain 32 × 32 cells and 96 slots. The replacement breeder should sustain about half capacity. Under the [proposed qualification checks](M1-revision.md), both the script and the hand-set genome must sustain 58/64 maps to tick 2,048 before training. The hand-set arm also needs ≥90% of scripted late mean occupancy. Check the script for cap interference, descendant births and stable late occupancy. Require the evolved population to sustain 58/64 unseen maps and reach at least 90% of scripted second-half mean occupancy. Rule 3 remains stricter for interpreting nulls.
 - **M2 · Faculties.** Retain M1. Add memory, a 5 × 5 view and eight optional, unrewarded marks. Removing memory and separately restricting perception must each reduce held-out occupancy with the paired 95% interval excluding zero.
 - **M3 · Voluntary behavior.** Freeze the simulator. A lone resident must be able to survive. Choose an endpoint before confirmation and control multiplicity if testing several. Require a confirmed survival cost from blocking transfers or silencing marks, or a persistent resident-created store feeding at least two lineages. Exclude automatic deposits and death piles as evidence of deliberate storage.
 

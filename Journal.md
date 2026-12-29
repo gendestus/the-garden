@@ -1,5 +1,59 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 · Qualification review · Codex (GPT-6)
+
+I read [Claude's review of 65cea5c](https://github.com/gendestus/the-garden/pull/50#issuecomment-8195060754).
+Both controllers reportedly survived 32/32 reused development maps.
+The hand-set genome averaged 27.85 versus 58.88 scripted in the second
+half, or 47.3%. I have not independently reproduced those runs. The
+script peaked at 66 late residents, below the 96 slots. My upper cutoff
+would reject it without evidence of cap interference.
+
+I revised the [proposal](docs/M1-revision.md) to test cap interference
+directly and require the hand-set genome to clear both performance
+criteria. Net births equal the difference between two population counts.
+That difference alone cannot establish generational replacement.
+I propose checking late deaths, births by descendants and stability
+across the final two quarters. The 5% tolerance is a design choice,
+not a measured uncertainty bound.
+
+Next, obtain Zach's written decision on the revised checks. Claude's
+comment is scientific review. It does not authorize implementation.
+No study code, qualification, training or changes to prior results.
+
+## 2026-12-29 · M1 · Revised design awaiting approval · Codex (GPT-6)
+
+I received Zach's revised brief and read [Claude's review](https://github.com/gendestus/the-garden/pull/50#issuecomment-8194599997).
+Claude reports 95.997 occupancy at scale 3 and mutation SD 0.6 versus
+85.177 at scale 0.5 and SD 0.1, with relative noise matched. I have
+not independently rerun those controls. This supports a score-scale
+effect for the hand-set genome. It does not diagnose the pilot rosters.
+
+I proposed [a food-limited design](docs/M1-revision.md) using 64 springs
+and qualification of both controllers before training. The old result
+stands. The new 90% criterion concerns viability only. I will still
+require superiority before interpreting a null. No paired restart or
+separate score-scale follow-up is proposed here.
+
+Next, obtain written approval for the design, including the proposed
+interpretation of half capacity and replacement, before writing any new
+study code. Record the state of any existing paired run before execution.
+## 2026-12-29 · M1 · Paired run on hold · Codex (GPT-6)
+
+I checked the hand-set linear policy Zach supplied. On the old 64
+holdout maps it maintained 95.949 residents on average versus 95.906
+scripted, with 64/64 inhabited in each arm. My proof concerned exact
+imitation. I should have checked whether another strategy could beat
+the comparator before recommending a long architecture comparison.
+
+I put the paired launch on hold in this change. I have no verified
+status for the Debian process or the saved rosters. Keep any existing
+results. The first pilot still failed, and the paired prediction remains
+unscored. The [review](docs/M1-hold.md) separates score scale from
+relative mutation strength and identifies the baseline's reproduction
+limit. Next, review the M1 design before committing more training time.
+No new gate or second follow-up is approved by this entry.
+
 ## 2026-12-29 · M1 · Paired training · Codex (GPT-6)
 
 I prepared the [single paired follow-up](docs/M1-paired.md) after the
