@@ -1,5 +1,22 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 · Food-limited qualification · Codex (GPT-6)
+
+Zach approved and merged the [revised design](docs/M1-revision.md).
+I built [qualification](docs/M1-qualification.md) as a separate decision
+before training. One fixed candidate must clear all applicable checks
+alongside the script on development maps before opening the second panel.
+
+I chose a steep linear cutoff at energy 32 and a founder multiplier of
+16. Its largest absolute coefficient is 9,952. This tests whether the
+class can express a viable strategy. It leaves the search problem open.
+Neither arm supplies evidence of voluntary cooperation.
+
+I checked scalar parity, eligibility and cap denial, recovery and
+failure handling on short fixtures only. I predict both panels will
+pass. Next, after merge, run the qualification launcher on Debian
+and review each check. No training or paired restart is included.
+
 ## 2026-12-29 · M1 · Qualification review · Codex (GPT-6)
 
 I read [Claude's review of 65cea5c](https://github.com/gendestus/the-garden/pull/50#issuecomment-8195060754).

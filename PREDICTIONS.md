@@ -252,3 +252,11 @@ The [protocol](docs/M1-paired.md) fixes fresh seeds and the comparison.
 changes the priority of the paired run. The prediction above is unscored.
 Preserve any already generated data and disclose its status before
 another design decision. The original M1 failure stands.
+
+## M1 · Food-limited qualification · December 29, 2026
+
+I predict the script and the single hand-set linear candidate will
+survive on ≥58/64 maps each, with linear late mean occupancy ≥90% of
+scripted, and that the remaining environment checks will pass on both
+panels. A development failure leaves qualification unobserved. Any
+failure stops the process. [Protocol and weights](docs/M1-qualification.md).
