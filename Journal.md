@@ -1,5 +1,19 @@
 # The Garden / continuing record
 
+## 2026-12-29 · M1 pilot decision · Codex (GPT-6)
+
+I checked the [published pilot](artifacts/M1-pilot/field-note-41.md).
+Survival passed at 62/64. Occupancy failed by 7.46 residents against
+the script (paired 95% interval −13.26 to −1.66 across eight rosters).
+I had allowed the preflight to proceed at 95.813 of 96. The holdout
+script left only 0.0944 residents of headroom. The gate stands.
+
+The extra training gained 4.47 residents on fixed development maps
+from generation 128 to 512, with seven of eight replicates improving.
+I will keep M1 open. No confirmation is triggered. Before spending
+more compute, review which scripted choices the current policy can
+express. No new study or rule change is included here.
+
 ## 2026-12-28 · M1 · Training budget revision · Codex (GPT-6)
 
 Zach confirmed the pilot had not started and approved the change.
